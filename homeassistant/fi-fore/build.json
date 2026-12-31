@@ -1,0 +1,6 @@
+{
+  "build_from": {
+    "amd64": "ghcr.io/prometheusgr/fi-fore:0.17.0",
+    "aarch64": "ghcr.io/prometheusgr/fi-fore:0.17.0"
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "name": "fi-fore",
+  "version": "0.17.0",
+  "license": "AGPL-3.0-only",
+  "description": "Your money plan for tomorrow, checked against today.",
+  "author": "prometheusgr",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "dist/main.js",
+  "scripts": {
+    "predist": "npm run build",
+    "dist": "electron-builder",
+    "build": "tsc && npm run copy-migrations && npm run copy-chartjs && npm run generate-palette",
+    "generate-palette": "node scripts/generate-palette.js",
+    "copy-migrations": "node scripts/copy-migrations.js",
+    "clean:test-dbs": "node scripts/clean-test-databases.js",
+    "pretest": "npm run build && npm run clean:test-dbs",
+    "posttest": "npm run clean:test-dbs",
+    "lint": "node scripts/lint-changed.js",
+    "lint:all": "eslint .",
+    "watch": "tsc -w",
+    "start": "electron .",
+    "test": "cross-env NODE_ENV=test mocha \"test/**/*.js\" --parallel --timeout 15000",
+    "test:quick": "npm run build && cross-env NODE_ENV=test mocha --timeout 15000 --bail",
+    "pretest:e2e": "npm run build && npm run clean:test-dbs",
+    "test:e2e": "node scripts/run-e2e-tests.js",
+    "test:e2e:ui": "node scripts/run-e2e-tests.js --ui",
+    "test:e2e:headed": "node scripts/run-e2e-tests.js --headed",
+    "dev": "npm run build && nodemon",
+    "server": "npm run build && node dist/server-standalone.js",
+    "screenshots": "npm run build && node scripts/marketing-screenshots.js",
+    "server:production": "npm run build && node dist/server-production.js",
+    "server:dist": "node -e \"const fs=require('fs'); if(!fs.existsSync('dist/server-standalone.js')){console.error('Missing dist/server-standalone.js. Run npm run build.'); process.exit(1);}\" && node dist/server-standalone.js",
+    "copy-chartjs": "node scripts/copy-chartjs.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "electron-updater": "6.8.11",
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@playwright/test": "^1.65.1",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/chai": "^5.2.3",
+    "@types/express": "^5.0.6",
+    "@types/mocha": "^10.0.10",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^24.12.0",
+    "axios": "^1.13.2",
+    "builder-util-runtime": "9.7.0",
+    "chai": "^6.3.0",
+    "chart.js": "^4.6.1",
+    "cross-env": "^10.1.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.8.1",
+    "eslint": "^9.39.2",
+    "fontkit": "^3.0.0",
+    "globals": "^16.5.0",
+    "jiti": "^2.7.0",
+    "jsdom": "^27.2.0",
+    "mocha": "^11.7.5",
+    "node-gyp": "^12.4.0",
+    "nodemon": "^3.1.14",
+    "sinon": "^22.1.0",
+    "supertest": "^7.3.2",
+    "typescript": "^5.5.6",
+    "typescript-eslint": "^8.50.0",
+    "wait-on": "^7.0.1"
+  },
+  "build": {
+    "appId": "com.prometheus.fi-fore",
+    "productName": "fi-fore",
+    "artifactName": "${name}-${version}.${ext}",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "!dist/.tsbuildinfo",
+      "public/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "src/database/migrations",
+        "to": "migrations",
+        "filter": [
+          "**/*.sql"
+        ]
+      }
+    ],
+    "asarUnpack": [
+      "**/node_modules/better-sqlite3/**/*"
+    ],
+    "npmRebuild": false,
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.finance",
+      "icon": "build/icon.icns",
+      "minimumSystemVersion": "15.0.0"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Finance",
+      "icon": "build/linux/icons"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeader": "build/installerHeader.bmp",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "shortcutName": "fi-fore",
+      "uninstallDisplayName": "fi-fore"
+    },
+    "dmg": {
+      "background": "build/dmg-background.png",
+      "icon": "build/icon.icns",
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 130,
+          "y": 190
+        },
+        {
+          "x": 410,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://prometheusgr.github.io/fi-fore-site/releases/"
+      }
+    ]
+  },
+  "overrides": {
+    "mocha": {
+      "serialize-javascript": "^7.0.3",
+      "diff": "^8.0.3"
+    }
+  }
+}

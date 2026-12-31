@@ -1,0 +1,7 @@
+Date,Description,Amount,Account,Category
+2024-10-30,Valid Transaction,100.00,Checking,Income
+2024-10-29,Amount with percent,25%,Savings,Food
+2024-invalid-date,Invalid Date Transaction,50.00,Credit Card,Gas
+2024-10-27,Amount with dollar,$75.50,Checking,Shopping
+,Missing Date Transaction,100.00,Savings,Entertainment
+2024-10-26,Valid Transaction 2,-45.00,Credit Card,Dining

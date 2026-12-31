@@ -1,0 +1,5 @@
+[
+  "src/routes/firstRun.ts",
+  "src/services/StarterOfferService.ts",
+  "src/views/BudgetRuleConfigView.ts"
+]

@@ -1,0 +1,13 @@
+Date,Description,Amount,Account,Category
+2019-03-01,Paycheck,3000.00,Checking,Income
+2019-03-04,Weekly Groceries,-1200.00,Checking,Groceries
+2019-03-12,Dining Out,-1200.00,Checking,Restaurants
+2019-03-20,Brokerage Transfer,-600.00,Checking,Investments
+2019-04-01,Paycheck,3000.00,Checking,Income
+2019-04-04,Weekly Groceries,-1200.00,Checking,Groceries
+2019-04-12,Dining Out,-1200.00,Checking,Restaurants
+2019-04-20,Brokerage Transfer,-600.00,Checking,Investments
+2019-05-01,Paycheck,3000.00,Checking,Income
+2019-05-04,Weekly Groceries,-1200.00,Checking,Groceries
+2019-05-12,Dining Out,-1200.00,Checking,Restaurants
+2019-05-20,Brokerage Transfer,-600.00,Checking,Investments

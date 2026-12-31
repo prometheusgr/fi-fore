@@ -1,0 +1,4 @@
+Date,Description,Amount,Account,Category
+2019-05-01,Paycheck,3000.00,Checking,Income
+not a date,no date here,12.00,Checking,Groceries
+2019-05-05,Also Fine,-22.50,Checking,Restaurants

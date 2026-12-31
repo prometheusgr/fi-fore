@@ -1,0 +1,6 @@
+Date,Description,Amount,Account
+2024-13-01,Invalid month,100.00,Checking
+2024/10/27,Wrong separator,-50.25,Savings
+10-27-2024,US format,75.50,Credit Card
+,Empty date,25.00,Checking
+not-a-date,Text instead of date,15.00,Savings

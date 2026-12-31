@@ -1,0 +1,7 @@
+Date,Description,Amount,Account,Category
+2024-10-27,Valid Transaction,100.00,Checking,Income
+2024-13-01,Invalid date,50.00,Savings,Food
+2024-10-26,Invalid amount,not-a-number,Credit Card,Gas
+2024-10-25,Missing description,,Credit Card,
+,Missing date,75.00,Checking,Entertainment
+2024-10-24,Another valid transaction,-25.50,Savings,Food

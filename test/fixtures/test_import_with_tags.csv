@@ -1,0 +1,4 @@
+Date,Account,Description,Category,Tags,Amount
+2025-10-13,"360 Checking","Test Transaction","Groceries",,-50.00
+2025-10-12,"Savings","Another Transaction","Income",,100.00
+2025-10-11,"Credit Card","Purchase","Shopping",,-25.50

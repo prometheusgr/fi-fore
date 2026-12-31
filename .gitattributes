@@ -1,0 +1,12 @@
+# Text files are LF on every platform: tests match files with LF regexes, and a Windows autocrlf checkout broke them
+* text=auto eol=lf
+
+# Git LFS configuration for binary database files
+*.sqlite filter=lfs diff=lfs merge=lfs -text
+
+# Builder output is compared byte-for-byte; keep LF on every platform
+src/data/benchmarks/*.json text eol=lf
+src/data/benchmarks/*.csv text eol=lf
+
+# Fonts are binary; never normalize their bytes
+*.woff2 binary

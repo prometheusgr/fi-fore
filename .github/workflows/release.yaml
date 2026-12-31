@@ -1,0 +1,276 @@
+name: Build Electron App
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch: {}
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # Manual runs from a branch pass no tag, so only the add-on manifests are compared.
+      - name: Check release version
+        env:
+          RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: node scripts/release-version.js "$RELEASE_TAG"
+
+      - name: Check release notes
+        run: node scripts/changelog.js notes "$(node -p "require('./package.json').version")"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build TypeScript
+        run: npm run build
+
+      # Whole tree, blocking: matches DoD step 5, which keeps lint:all green.
+      - name: Lint
+        run: npm run lint:all
+
+      - name: Unit and integration tests
+        run: npm test -- --jobs 2
+
+  server-image:
+    # The Home Assistant add-on's build.json builds on this image at this exact version.
+    needs: preflight
+    # Tag pushes only: a manual run from a branch would overwrite a released version's image.
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      # Keyless Sigstore signing: the OIDC token is the signing identity, so no key is stored.
+      id-token: write
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # The amd64 + arm64 build exhausted the runner's default free space in v0.7.1 (#235).
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Read app version
+        id: version
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push server image
+        id: push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ghcr.io/prometheusgr/fi-fore:${{ steps.version.outputs.version }}
+            ghcr.io/prometheusgr/fi-fore:latest
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@v3
+
+      # By digest, so the signature covers the exact image and both tags resolve to it.
+      - name: Sign server image
+        env:
+          IMAGE: ghcr.io/prometheusgr/fi-fore
+          DIGEST: ${{ steps.push.outputs.digest }}
+        run: cosign sign --yes "${IMAGE}@${DIGEST}"
+
+  build:
+    needs: preflight
+    permissions:
+      contents: write
+
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci
+
+      # electron-builder reads build/release-notes.md into latest*.yml for the update banner.
+      - name: Write release notes
+        shell: bash
+        run: node scripts/changelog.js notes "$(node -p "require('./package.json').version")" build/release-notes.md
+
+      - name: Build Electron App
+        run: npm run dist
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MACOSX_DEPLOYMENT_TARGET: "15.0"
+
+      # Only a hand-off to deploy: ~350 MB per release, and the artifact quota holds one (#870).
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-${{ matrix.os }}
+          path: |
+            release/*.exe
+            release/*.dmg
+            release/*.AppImage
+            release/latest*.yml
+            dist/palette.css
+          retention-days: 1
+          if-no-files-found: warn
+
+  deploy:
+    needs: [build, server-image]
+    # server-image is tag-only, so a manual run deploys without an image pin.
+    if: ${{ !cancelled() && needs.build.result == 'success' && (needs.server-image.result == 'success' || needs.server-image.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Download all artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+          # Skip server-image's .dockerbuild record; download-artifact can't extract it (#247).
+          pattern: release-*
+
+      - name: Consolidate release files
+        run: |
+          mkdir -p release
+          find artifacts -type f \( -name "*.exe" -o -name "*.dmg" -o -name "*.AppImage" -o -name "latest*.yml" -o -name "palette.css" \) -exec cp {} release/ \;
+          ls -lh release/
+
+      - name: Pin server image digest
+        if: needs.server-image.outputs.digest != ''
+        env:
+          DIGEST: ${{ needs.server-image.outputs.digest }}
+        run: node scripts/release-verification.js pin release ghcr.io/prometheusgr/fi-fore "$(node -p "require('./package.json').version")" "${DIGEST}"
+
+      - name: Write checksums
+        shell: bash
+        run: |
+          shopt -s nullglob
+          # Bare names, so sha256sum --check runs from the user's download folder.
+          files=($(cd release && echo *.exe *.dmg *.AppImage *-server-image.txt))
+          node scripts/release-verification.js sums release "${files[@]}"
+          cat release/SHA256SUMS
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@v3
+
+      - name: Sign checksums
+        run: cosign sign-blob --yes --bundle release/SHA256SUMS.sigstore.json release/SHA256SUMS
+
+      - name: Create GitHub Release on fi-fore-site
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.SITE_DEPLOY_TOKEN }}
+          TAG: ${{ github.ref_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          shopt -s nullglob
+          node scripts/changelog.js notes "$(node -p "require('./package.json').version")" release-notes.md
+          image_ref=""
+          for pin in release/*-server-image.txt; do image_ref="$(cat "$pin")"; done
+          node scripts/release-verification.js notes release-notes.md "${TAG}" "${GITHUB_SHA}" "${RUN_URL}" "${image_ref}"
+
+          # Create the release, or refresh its notes on a rerun
+          if gh release view "${TAG}" --repo prometheusgr/fi-fore-site >/dev/null 2>&1; then
+            gh release edit "${TAG}" --repo prometheusgr/fi-fore-site --notes-file release-notes.md
+          else
+            gh release create "${TAG}" \
+              --repo prometheusgr/fi-fore-site \
+              --title "fi-fore ${TAG}" \
+              --notes-file release-notes.md
+          fi
+
+          # Upload all binaries and their verification files
+          for f in release/*.exe release/*.dmg release/*.AppImage release/*-server-image.txt release/SHA256SUMS release/SHA256SUMS.sigstore.json; do
+            [ -f "$f" ] && gh release upload "${TAG}" "$f" \
+              --repo prometheusgr/fi-fore-site \
+              --clobber
+          done
+
+      - name: Update GitHub Pages
+        shell: bash
+        env:
+          SITE_DEPLOY_TOKEN: ${{ secrets.SITE_DEPLOY_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          # Clone the GitHub Pages repository
+          git clone https://x-access-token:${SITE_DEPLOY_TOKEN}@github.com/prometheusgr/fi-fore-site.git site-deploy
+          mkdir -p site-deploy/releases
+
+          # Installers live on the release, not Pages, so the manifests need absolute URLs
+          node scripts/absolutize-update-manifests.js release "${TAG}"
+
+          # Copy auto-update YAML files
+          cp release/latest*.yml site-deploy/releases/ 2>/dev/null || true
+
+          # The site links the app's palette (#1261); a missing file fails the run
+          mkdir -p site-deploy/assets
+          cp release/palette.css site-deploy/assets/
+
+          # Generate latest.json using our script
+          node scripts/generate-latest-json.js release "${TAG}" site-deploy/releases/latest.json
+
+          # Every release's notes, for the site's changelog page
+          node scripts/changelog.js json site-deploy/releases/changelog.json
+
+          # Commit and push changes
+          cd site-deploy
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git add releases/ assets/
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "release: Update ${TAG} assets and latest.json"
+            git push
+            echo "Successfully deployed to GitHub Pages"
+          fi

@@ -1,0 +1,795 @@
+{
+  "schemaVersion": 1,
+  "id": "ce-2024-us",
+  "title": "Needs / wants / investments benchmark from the 2024 U.S. Consumer Expenditure Survey",
+  "description": "Item-level expenditure shares from BLS CE 2024, mapped to needs/wants/savings, for all consumer units and each income-before-taxes quintile. Data only: nothing here is computed from a fi-fore household.",
+  "period": "2024 calendar year",
+  "geography": "United States, national",
+  "currency": "USD",
+  "source": {
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "survey": "Consumer Expenditure Surveys (CE)",
+    "release": {
+      "title": "Consumer Expenditures--2024",
+      "releasedOn": "2025-12-19",
+      "url": "https://www.bls.gov/news.release/cesan.nr0.htm"
+    },
+    "quintileWorkbook": {
+      "table": "Table 1101",
+      "title": "Quintiles of income before taxes: Annual expenditure means, shares, standard errors, and relative standard errors, Consumer Expenditure Surveys, 2024",
+      "url": "https://www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error/cu-income-quintiles-before-taxes-2024.xlsx",
+      "retrievedOn": "2026-10-23",
+      "sha256": "05640c17c51547efd7ee9fb4c4e22e5c9062f6988d2c4b75e7013e27ad7ff6b5",
+      "retrievalRoute": "Internet Archive snapshot 20260516091712id_ of the bls.gov file, fetched because bls.gov answers 403 to this host."
+    },
+    "allConsumerUnitDetail": {
+      "table": "Table 2500",
+      "title": "All consumer units: Annual expenditure means, shares, standard errors, relative standard errors, and weekly (D) or quarterly (I) percent reporting, Consumer Expenditure Surveys, 2024",
+      "url": "https://www.bls.gov/cex/tables/calendar-year/mean/cu-all-detail-2024.xlsx",
+      "retrievedOn": "2026-10-23",
+      "sha256": "6efdb40841f80cbda56b59039a5a0b1dafceccaaebb686443fb233246fb553ad",
+      "retrievalRoute": "Internet Archive snapshot 20251220081353id_ of the bls.gov file, fetched because bls.gov answers 403 to this host."
+    }
+  },
+  "derivations": {
+    "shareOfExpenditures": {
+      "provenance": "bls-published",
+      "note": "Published CE Table 1101 item share, percent of that band's total annual expenditures; bucket value is their sum."
+    },
+    "shareOfPretaxIncome": {
+      "provenance": "fi-fore-derived",
+      "formula": "bucketShareOfExpenditures * (meanAnnualExpenditures / meanIncomeBeforeTaxes)",
+      "note": "fi-fore derivation; not a BLS-published figure. CE publishes no needs/wants/savings split and no share of income by bucket."
+    },
+    "savingsExcludingSocialSecurity": {
+      "provenance": "fi-fore-derived",
+      "formula": "savingsShareOfExpenditures - socialSecurityDeductionsShareOfExpenditures (Table 2500)",
+      "note": "All consumer units only: Table 2500 has no quintile split, and scaling it onto quintiles would be an estimate, not data."
+    }
+  },
+  "buckets": [
+    {
+      "id": "needs",
+      "label": "Needs",
+      "rationale": "Outlays a household cannot drop in the short run without losing shelter, health, transport or employability."
+    },
+    {
+      "id": "wants",
+      "label": "Wants",
+      "rationale": "Discretionary outlays that can be cut without changing housing, health or employability."
+    },
+    {
+      "id": "savings",
+      "label": "Savings",
+      "rationale": "Retirement and pension contributions, Social Security payroll deductions and life insurance — CE's only saving-like line, mostly mandatory payroll tax."
+    }
+  ],
+  "items": [
+    {
+      "id": "housing",
+      "ceTable1101Label": "Housing",
+      "bucket": "needs",
+      "rationale": "Shelter, utilities and household operations; non-discretionary in the short run."
+    },
+    {
+      "id": "foodAtHome",
+      "ceTable1101Label": "Food at home",
+      "bucket": "needs",
+      "rationale": "Groceries; eating is a need, the away-from-home variant is the discretionary swap."
+    },
+    {
+      "id": "foodAwayFromHome",
+      "ceTable1101Label": "Food away from home",
+      "bucket": "wants",
+      "rationale": "Restaurant and takeout meals; discretionary above a subsistence level."
+    },
+    {
+      "id": "transportation",
+      "ceTable1101Label": "Transportation",
+      "bucket": "needs",
+      "rationale": "Vehicle purchase, operation, insurance and public transit; commuting is non-discretionary."
+    },
+    {
+      "id": "healthcare",
+      "ceTable1101Label": "Healthcare",
+      "bucket": "needs",
+      "rationale": "Insurance, medical services, drugs and supplies; not discretionary."
+    },
+    {
+      "id": "apparelAndServices",
+      "ceTable1101Label": "Apparel and services",
+      "bucket": "needs",
+      "rationale": "Clothing, footwear and their care; treated as a need at this level of aggregation."
+    },
+    {
+      "id": "personalCare",
+      "ceTable1101Label": "Personal care products and services",
+      "bucket": "needs",
+      "rationale": "Hygiene products and personal care services."
+    },
+    {
+      "id": "education",
+      "ceTable1101Label": "Education",
+      "bucket": "needs",
+      "rationale": "Tuition, fees and supplies; treated as a need, not leisure."
+    },
+    {
+      "id": "entertainment",
+      "ceTable1101Label": "Entertainment",
+      "bucket": "wants",
+      "rationale": "Fees, admissions, hobbies, pets and entertainment equipment; discretionary."
+    },
+    {
+      "id": "cashContributions",
+      "ceTable1101Label": "Cash contributions",
+      "bucket": "wants",
+      "rationale": "Charitable, religious and gift giving, plus alimony, child support and student support; mostly discretionary, the support payments are obligations.",
+      "allConsumerUnitDetail": [
+        {
+          "id": "alimonyExpenditures",
+          "ceTable2500Label": "Alimony expenditures"
+        },
+        {
+          "id": "childSupportExpenditures",
+          "ceTable2500Label": "Child support expenditures"
+        },
+        {
+          "id": "supportForCollegeStudents",
+          "ceTable2500Label": "Support for college students"
+        }
+      ]
+    },
+    {
+      "id": "miscellaneous",
+      "ceTable1101Label": "Miscellaneous",
+      "bucket": "wants",
+      "rationale": "CE residual: legal, accounting, funeral and other services; not a survival outlay."
+    },
+    {
+      "id": "alcoholicBeverages",
+      "ceTable1101Label": "Alcoholic beverages",
+      "bucket": "wants",
+      "rationale": "Alcohol; discretionary."
+    },
+    {
+      "id": "tobacco",
+      "ceTable1101Label": "Tobacco products and smoking supplies",
+      "bucket": "wants",
+      "rationale": "Tobacco; habitual but discretionary."
+    },
+    {
+      "id": "reading",
+      "ceTable1101Label": "Reading",
+      "bucket": "wants",
+      "rationale": "Books, subscriptions and reading materials; discretionary."
+    },
+    {
+      "id": "personalInsuranceAndPensions",
+      "ceTable1101Label": "Personal insurance and pensions",
+      "bucket": "savings",
+      "rationale": "Retirement and pension contributions, Social Security payroll deductions and life insurance; the Social Security part is a mandatory tax, not saving.",
+      "breakdown": [
+        {
+          "id": "retirementPensionsSocialSecurity",
+          "ceTable1101Label": "Retirement, pensions, and Social Security"
+        },
+        {
+          "id": "lifeAndOtherPersonalInsurance",
+          "ceTable1101Label": "Life and other personal insurance"
+        }
+      ],
+      "allConsumerUnitDetail": [
+        {
+          "id": "socialSecurityDeductions",
+          "ceTable2500Label": "Deductions for Social Security"
+        }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "id": "all",
+      "label": "All consumer units",
+      "lowerBoundIncomeBeforeTaxes": null,
+      "meanIncomeBeforeTaxes": 104207,
+      "meanAnnualExpenditures": 78535,
+      "expenditureToIncomeRatio": 0.7536,
+      "expendituresExceedIncome": false,
+      "items": {
+        "housing": {
+          "mean": 26266,
+          "shareOfExpenditures": 33.4
+        },
+        "foodAtHome": {
+          "mean": 6224,
+          "shareOfExpenditures": 7.9
+        },
+        "foodAwayFromHome": {
+          "mean": 3945,
+          "shareOfExpenditures": 5
+        },
+        "transportation": {
+          "mean": 13318,
+          "shareOfExpenditures": 17
+        },
+        "healthcare": {
+          "mean": 6197,
+          "shareOfExpenditures": 7.9
+        },
+        "apparelAndServices": {
+          "mean": 2001,
+          "shareOfExpenditures": 2.5
+        },
+        "personalCare": {
+          "mean": 978,
+          "shareOfExpenditures": 1.2
+        },
+        "education": {
+          "mean": 1569,
+          "shareOfExpenditures": 2
+        },
+        "entertainment": {
+          "mean": 3609,
+          "shareOfExpenditures": 4.6
+        },
+        "cashContributions": {
+          "mean": 2292,
+          "shareOfExpenditures": 2.9,
+          "allConsumerUnitDetail": {
+            "alimonyExpenditures": {
+              "mean": 72.8,
+              "shareOfExpenditures": 0.1
+            },
+            "childSupportExpenditures": {
+              "mean": 145.41,
+              "shareOfExpenditures": 0.2
+            },
+            "supportForCollegeStudents": {
+              "mean": 133.51,
+              "shareOfExpenditures": 0.2
+            }
+          }
+        },
+        "miscellaneous": {
+          "mean": 1218,
+          "shareOfExpenditures": 1.6
+        },
+        "alcoholicBeverages": {
+          "mean": 643,
+          "shareOfExpenditures": 0.8
+        },
+        "tobacco": {
+          "mean": 352,
+          "shareOfExpenditures": 0.4
+        },
+        "reading": {
+          "mean": 125,
+          "shareOfExpenditures": 0.2
+        },
+        "personalInsuranceAndPensions": {
+          "mean": 9797,
+          "shareOfExpenditures": 12.5,
+          "breakdown": {
+            "retirementPensionsSocialSecurity": {
+              "mean": 9222,
+              "shareOfExpenditures": 11.7
+            },
+            "lifeAndOtherPersonalInsurance": {
+              "mean": 575,
+              "shareOfExpenditures": 0.7
+            }
+          },
+          "allConsumerUnitDetail": {
+            "socialSecurityDeductions": {
+              "mean": 6684.46,
+              "shareOfExpenditures": 8.5
+            }
+          }
+        }
+      },
+      "buckets": {
+        "needs": {
+          "shareOfExpenditures": 71.9,
+          "shareOfPretaxIncome": 54.2
+        },
+        "wants": {
+          "shareOfExpenditures": 15.5,
+          "shareOfPretaxIncome": 11.7
+        },
+        "savings": {
+          "shareOfExpenditures": 12.5,
+          "shareOfPretaxIncome": 9.4,
+          "excludingSocialSecurity": {
+            "shareOfExpenditures": 4,
+            "shareOfPretaxIncome": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "lowest",
+      "label": "Lowest 20 percent",
+      "lowerBoundIncomeBeforeTaxes": null,
+      "meanIncomeBeforeTaxes": 16658,
+      "meanAnnualExpenditures": 35046,
+      "expenditureToIncomeRatio": 2.1039,
+      "expendituresExceedIncome": true,
+      "items": {
+        "housing": {
+          "mean": 14563,
+          "shareOfExpenditures": 41.6
+        },
+        "foodAtHome": {
+          "mean": 3843,
+          "shareOfExpenditures": 11
+        },
+        "foodAwayFromHome": {
+          "mean": 1655,
+          "shareOfExpenditures": 4.7
+        },
+        "transportation": {
+          "mean": 5105,
+          "shareOfExpenditures": 14.6
+        },
+        "healthcare": {
+          "mean": 3445,
+          "shareOfExpenditures": 9.8
+        },
+        "apparelAndServices": {
+          "mean": 1124,
+          "shareOfExpenditures": 3.2
+        },
+        "personalCare": {
+          "mean": 427,
+          "shareOfExpenditures": 1.2
+        },
+        "education": {
+          "mean": 828,
+          "shareOfExpenditures": 2.4
+        },
+        "entertainment": {
+          "mean": 1316,
+          "shareOfExpenditures": 3.8
+        },
+        "cashContributions": {
+          "mean": 778,
+          "shareOfExpenditures": 2.2
+        },
+        "miscellaneous": {
+          "mean": 619,
+          "shareOfExpenditures": 1.8
+        },
+        "alcoholicBeverages": {
+          "mean": 244,
+          "shareOfExpenditures": 0.7
+        },
+        "tobacco": {
+          "mean": 340,
+          "shareOfExpenditures": 1
+        },
+        "reading": {
+          "mean": 47,
+          "shareOfExpenditures": 0.1
+        },
+        "personalInsuranceAndPensions": {
+          "mean": 711,
+          "shareOfExpenditures": 2,
+          "breakdown": {
+            "retirementPensionsSocialSecurity": {
+              "mean": 537,
+              "shareOfExpenditures": 1.5
+            },
+            "lifeAndOtherPersonalInsurance": {
+              "mean": 174,
+              "shareOfExpenditures": 0.5
+            }
+          }
+        }
+      },
+      "buckets": {
+        "needs": {
+          "shareOfExpenditures": 83.8,
+          "shareOfPretaxIncome": 176.3
+        },
+        "wants": {
+          "shareOfExpenditures": 14.3,
+          "shareOfPretaxIncome": 30.1
+        },
+        "savings": {
+          "shareOfExpenditures": 2,
+          "shareOfPretaxIncome": 4.2
+        }
+      }
+    },
+    {
+      "id": "second",
+      "label": "Second 20 percent",
+      "lowerBoundIncomeBeforeTaxes": 29932,
+      "meanIncomeBeforeTaxes": 42925,
+      "meanAnnualExpenditures": 50054,
+      "expenditureToIncomeRatio": 1.1661,
+      "expendituresExceedIncome": true,
+      "items": {
+        "housing": {
+          "mean": 19174,
+          "shareOfExpenditures": 38.3
+        },
+        "foodAtHome": {
+          "mean": 4952,
+          "shareOfExpenditures": 9.9
+        },
+        "foodAwayFromHome": {
+          "mean": 2448,
+          "shareOfExpenditures": 4.9
+        },
+        "transportation": {
+          "mean": 8430,
+          "shareOfExpenditures": 16.8
+        },
+        "healthcare": {
+          "mean": 4826,
+          "shareOfExpenditures": 9.6
+        },
+        "apparelAndServices": {
+          "mean": 1328,
+          "shareOfExpenditures": 2.7
+        },
+        "personalCare": {
+          "mean": 659,
+          "shareOfExpenditures": 1.3
+        },
+        "education": {
+          "mean": 407,
+          "shareOfExpenditures": 0.8
+        },
+        "entertainment": {
+          "mean": 2156,
+          "shareOfExpenditures": 4.3
+        },
+        "cashContributions": {
+          "mean": 1420,
+          "shareOfExpenditures": 2.8
+        },
+        "miscellaneous": {
+          "mean": 767,
+          "shareOfExpenditures": 1.5
+        },
+        "alcoholicBeverages": {
+          "mean": 342,
+          "shareOfExpenditures": 0.7
+        },
+        "tobacco": {
+          "mean": 359,
+          "shareOfExpenditures": 0.7
+        },
+        "reading": {
+          "mean": 75,
+          "shareOfExpenditures": 0.1
+        },
+        "personalInsuranceAndPensions": {
+          "mean": 2712,
+          "shareOfExpenditures": 5.4,
+          "breakdown": {
+            "retirementPensionsSocialSecurity": {
+              "mean": 2407,
+              "shareOfExpenditures": 4.8
+            },
+            "lifeAndOtherPersonalInsurance": {
+              "mean": 305,
+              "shareOfExpenditures": 0.6
+            }
+          }
+        }
+      },
+      "buckets": {
+        "needs": {
+          "shareOfExpenditures": 79.4,
+          "shareOfPretaxIncome": 92.6
+        },
+        "wants": {
+          "shareOfExpenditures": 15,
+          "shareOfPretaxIncome": 17.5
+        },
+        "savings": {
+          "shareOfExpenditures": 5.4,
+          "shareOfPretaxIncome": 6.3
+        }
+      }
+    },
+    {
+      "id": "third",
+      "label": "Third 20 percent",
+      "lowerBoundIncomeBeforeTaxes": 57452,
+      "meanIncomeBeforeTaxes": 74474,
+      "meanAnnualExpenditures": 66900,
+      "expenditureToIncomeRatio": 0.8983,
+      "expendituresExceedIncome": false,
+      "items": {
+        "housing": {
+          "mean": 24093,
+          "shareOfExpenditures": 36
+        },
+        "foodAtHome": {
+          "mean": 5820,
+          "shareOfExpenditures": 8.7
+        },
+        "foodAwayFromHome": {
+          "mean": 3277,
+          "shareOfExpenditures": 4.9
+        },
+        "transportation": {
+          "mean": 11657,
+          "shareOfExpenditures": 17.4
+        },
+        "healthcare": {
+          "mean": 5676,
+          "shareOfExpenditures": 8.5
+        },
+        "apparelAndServices": {
+          "mean": 1642,
+          "shareOfExpenditures": 2.5
+        },
+        "personalCare": {
+          "mean": 852,
+          "shareOfExpenditures": 1.3
+        },
+        "education": {
+          "mean": 749,
+          "shareOfExpenditures": 1.1
+        },
+        "entertainment": {
+          "mean": 2764,
+          "shareOfExpenditures": 4.1
+        },
+        "cashContributions": {
+          "mean": 1924,
+          "shareOfExpenditures": 2.9
+        },
+        "miscellaneous": {
+          "mean": 1173,
+          "shareOfExpenditures": 1.8
+        },
+        "alcoholicBeverages": {
+          "mean": 504,
+          "shareOfExpenditures": 0.8
+        },
+        "tobacco": {
+          "mean": 437,
+          "shareOfExpenditures": 0.7
+        },
+        "reading": {
+          "mean": 82,
+          "shareOfExpenditures": 0.1
+        },
+        "personalInsuranceAndPensions": {
+          "mean": 6248,
+          "shareOfExpenditures": 9.3,
+          "breakdown": {
+            "retirementPensionsSocialSecurity": {
+              "mean": 5813,
+              "shareOfExpenditures": 8.7
+            },
+            "lifeAndOtherPersonalInsurance": {
+              "mean": 435,
+              "shareOfExpenditures": 0.7
+            }
+          }
+        }
+      },
+      "buckets": {
+        "needs": {
+          "shareOfExpenditures": 75.5,
+          "shareOfPretaxIncome": 67.8
+        },
+        "wants": {
+          "shareOfExpenditures": 15.3,
+          "shareOfPretaxIncome": 13.7
+        },
+        "savings": {
+          "shareOfExpenditures": 9.3,
+          "shareOfPretaxIncome": 8.4
+        }
+      }
+    },
+    {
+      "id": "fourth",
+      "label": "Fourth 20 percent",
+      "lowerBoundIncomeBeforeTaxes": 94511,
+      "meanIncomeBeforeTaxes": 121548,
+      "meanAnnualExpenditures": 89972,
+      "expenditureToIncomeRatio": 0.7402,
+      "expendituresExceedIncome": false,
+      "items": {
+        "housing": {
+          "mean": 29374,
+          "shareOfExpenditures": 32.6
+        },
+        "foodAtHome": {
+          "mean": 7162,
+          "shareOfExpenditures": 8
+        },
+        "foodAwayFromHome": {
+          "mean": 4682,
+          "shareOfExpenditures": 5.2
+        },
+        "transportation": {
+          "mean": 15952,
+          "shareOfExpenditures": 17.7
+        },
+        "healthcare": {
+          "mean": 7247,
+          "shareOfExpenditures": 8.1
+        },
+        "apparelAndServices": {
+          "mean": 2034,
+          "shareOfExpenditures": 2.3
+        },
+        "personalCare": {
+          "mean": 1145,
+          "shareOfExpenditures": 1.3
+        },
+        "education": {
+          "mean": 1353,
+          "shareOfExpenditures": 1.5
+        },
+        "entertainment": {
+          "mean": 4133,
+          "shareOfExpenditures": 4.6
+        },
+        "cashContributions": {
+          "mean": 2291,
+          "shareOfExpenditures": 2.5
+        },
+        "miscellaneous": {
+          "mean": 1458,
+          "shareOfExpenditures": 1.6
+        },
+        "alcoholicBeverages": {
+          "mean": 726,
+          "shareOfExpenditures": 0.8
+        },
+        "tobacco": {
+          "mean": 360,
+          "shareOfExpenditures": 0.4
+        },
+        "reading": {
+          "mean": 122,
+          "shareOfExpenditures": 0.1
+        },
+        "personalInsuranceAndPensions": {
+          "mean": 11934,
+          "shareOfExpenditures": 13.3,
+          "breakdown": {
+            "retirementPensionsSocialSecurity": {
+              "mean": 11316,
+              "shareOfExpenditures": 12.6
+            },
+            "lifeAndOtherPersonalInsurance": {
+              "mean": 618,
+              "shareOfExpenditures": 0.7
+            }
+          }
+        }
+      },
+      "buckets": {
+        "needs": {
+          "shareOfExpenditures": 71.5,
+          "shareOfPretaxIncome": 52.9
+        },
+        "wants": {
+          "shareOfExpenditures": 15.2,
+          "shareOfPretaxIncome": 11.3
+        },
+        "savings": {
+          "shareOfExpenditures": 13.3,
+          "shareOfPretaxIncome": 9.8
+        }
+      }
+    },
+    {
+      "id": "highest",
+      "label": "Highest 20 percent",
+      "lowerBoundIncomeBeforeTaxes": 155925,
+      "meanIncomeBeforeTaxes": 264510,
+      "meanAnnualExpenditures": 150342,
+      "expenditureToIncomeRatio": 0.5684,
+      "expendituresExceedIncome": false,
+      "items": {
+        "housing": {
+          "mean": 44033,
+          "shareOfExpenditures": 29.3
+        },
+        "foodAtHome": {
+          "mean": 9336,
+          "shareOfExpenditures": 6.2
+        },
+        "foodAwayFromHome": {
+          "mean": 7652,
+          "shareOfExpenditures": 5.1
+        },
+        "transportation": {
+          "mean": 25378,
+          "shareOfExpenditures": 16.9
+        },
+        "healthcare": {
+          "mean": 9771,
+          "shareOfExpenditures": 6.5
+        },
+        "apparelAndServices": {
+          "mean": 3872,
+          "shareOfExpenditures": 2.6
+        },
+        "personalCare": {
+          "mean": 1802,
+          "shareOfExpenditures": 1.2
+        },
+        "education": {
+          "mean": 4492,
+          "shareOfExpenditures": 3
+        },
+        "entertainment": {
+          "mean": 7660,
+          "shareOfExpenditures": 5.1
+        },
+        "cashContributions": {
+          "mean": 5031,
+          "shareOfExpenditures": 3.3
+        },
+        "miscellaneous": {
+          "mean": 2072,
+          "shareOfExpenditures": 1.4
+        },
+        "alcoholicBeverages": {
+          "mean": 1395,
+          "shareOfExpenditures": 0.9
+        },
+        "tobacco": {
+          "mean": 267,
+          "shareOfExpenditures": 0.2
+        },
+        "reading": {
+          "mean": 300,
+          "shareOfExpenditures": 0.2
+        },
+        "personalInsuranceAndPensions": {
+          "mean": 27279,
+          "shareOfExpenditures": 18.1,
+          "breakdown": {
+            "retirementPensionsSocialSecurity": {
+              "mean": 25940,
+              "shareOfExpenditures": 17.3
+            },
+            "lifeAndOtherPersonalInsurance": {
+              "mean": 1339,
+              "shareOfExpenditures": 0.9
+            }
+          }
+        }
+      },
+      "buckets": {
+        "needs": {
+          "shareOfExpenditures": 65.7,
+          "shareOfPretaxIncome": 37.3
+        },
+        "wants": {
+          "shareOfExpenditures": 16.2,
+          "shareOfPretaxIncome": 9.2
+        },
+        "savings": {
+          "shareOfExpenditures": 18.1,
+          "shareOfPretaxIncome": 10.3
+        }
+      }
+    }
+  ],
+  "caveats": [
+    "CE measures expenditures, not income: income before taxes is a separate survey estimate from the same respondent, not an administrative record.",
+    "The savings share is mostly not money saved: for all consumer units, Social Security payroll deductions are 8.5 of its 12.5 points (Table 2500). Use buckets.savings.excludingSocialSecurity on the all-consumer-units band for a saving-like figure.",
+    "CE does not measure savings transfers: deposits to savings, brokerage or down-payment accounts are not expenditures, so even the share excluding Social Security understates what a household that invests outside retirement plans saves.",
+    "Cash contributions include alimony, child support and support for college students (0.5 of 2.9 points for all consumer units), which are obligations rather than choices; the line stays in wants because Table 1101 does not split it by quintile.",
+    "National, not local: these are U.S. averages across all consumer units; there is no region, metro, age or household-size cut here.",
+    "Per-quintile item shares come from the published quintile workbook, Table 1101; none are estimated by scaling the all-consumer-units column.",
+    "Where reported expenditures exceed reported income (lowest and second quintiles in 2024) the pre-tax series runs above 100 percent; read those as survey artefacts of income under-reporting and dissaving, not as budget ratios.",
+    "Bucket shares can miss 100.0 by a tenth or so: BLS rounds every item share to one decimal before we sum them."
+  ]
+}

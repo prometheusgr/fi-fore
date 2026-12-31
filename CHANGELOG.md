@@ -1,0 +1,681 @@
+# Changelog
+
+What changed in each fi-fore release, for the people using it. The release workflow publishes each version's section to the download site and shows it in the app's update banner, and won't release a version that has no section here.
+
+Only versions that reached the download site are listed. A tag whose release failed to deploy is folded into the next version that shipped.
+
+## [Unreleased]
+
+## [0.17.0] - 2026-12-30
+
+A new start page shows how fi-fore works before it asks for anything. A bar across the top replaces the sidebar, with your accounts and net worth beside every page. Label many rows at once and get a report for each label, change a plan item inside a what-if, and get a truer payoff date for a loan whose payment includes taxes and insurance.
+
+### ⚠️ Breaking: you can't go back to 0.16.0 after this update
+
+- **Once 0.17.0 opens your data, fi-fore 0.16.0 and earlier won't start with it,** and a backup made with 0.17.0 restores only in 0.17.0 or later. If you might want to go back, make a backup under Setup > App > Backup & Restore before you update.
+
+### New
+
+- **A start page that shows how fi-fore works,** with the weekly loop, where your charges come from and what 50/30/20 means. Explore the sample comes first, so you can look around before you link a bank. If you already use fi-fore, How fi-fore works opens once after this update, and stays under Setup > App and in About.
+- **Label report,** under Setup > Data. Pick a label and a date range to see what it spent, what you planned and what remains, with every transaction. It also compares the period with and without the label. Download it as CSV, Excel or a PDF receipt.
+- **Labels,** under Setup > Data, lists each label with how many items carry it. Rename or delete one there.
+- **Change many rows at once.** Select transactions to add or remove a label, or set a category or a bucket. Plan items take labels the same way. Each offers Undo, and on Transactions you can select every match, not just this page.
+- **A plan item changes…** in a what-if stops one of your plan items or gives it a new amount for as long as the what-if runs. The plan item itself stays as it is.
+- **Ask about it** in a charge's Other menu, in Needs review, opens a mail draft with the amount, description and date. You send it from your own mail app. fi-fore notes who you asked and when.
+- **Skip Needs Review** on an account keeps its charges out of Needs review, such as for a 401k. A Default category files that account's new charges for you.
+- **Pays card** in the plan form shows which card a payment is for and lets you change it. Plan this payment on a card's page always counts for that card, whatever you call it.
+- **More on a loan.** Say how much of the payment is taxes and insurance, and the payoff date leaves it out. You can also save the maturity date or term, and the home or car the loan pays for.
+- **Add a loan while adding a home or car,** with + New loan. A home's purchase month starts it on a 30-year term.
+- **An address for a home,** with a link to look it up on Zillow, **and a year, make and model for a car,** with links to KBB and Edmunds. fi-fore sends nothing until you click a link.
+- **Bank icons** beside each account, or a colored letter for a bank fi-fore doesn't know.
+- **A card you pay in small steps** says so on its page.
+
+### Changed
+
+- **Your first import leads to your plan.** Plan from your charges opens Needs review on your newest month, where a charge that repeats, such as rent or pay, becomes a plan item. Add your plan on Home goes there too once you have charges.
+- **The sidebar is now a bar across the top:** Home, Check-in, Trends, Outlook and Transactions, with the rest under More. On a phone the main pages sit in a bar at the bottom.
+- **Your accounts sit in a panel beside each page,** split into Spending (cash and cards) and Worth (investments, things you own and loans), with your net worth at the end. On a phone they are under More.
+- **Sync now syncs right where you are** when you use fi-fore in a browser, then says how many transactions came in. In the desktop app it still opens the Import window.
+- **Trends counts cash and credit accounts,** and leaves investments out until you tick Investment.
+- **Trends and the ratio's breakdown group categories under their parent,** so Food opens to Groceries and Restaurants.
+- **Spent on the ratio card means Needs and Wants,** the same as on Trends. Savings no longer count in it.
+- **A plan category with no bucket counts as Wants on every page.**
+- **The Categories page says Went out** instead of Spent, because Savings categories are in it too.
+- **Update plan and Add to plan on Trends offer Undo.**
+- **Try a change on the Needs card shows only when Needs is over your goal.**
+- **A loan balance typed as a positive number is saved as money you owe.**
+- **The sample household has loans, a home and a car,** and opens on the ratio.
+- **Faster Home and Check-in** when you have years of history.
+
+### Fixed
+
+- **The pages after a first CSV import** have their colors, buttons and menus again.
+- **A card's first projected payment covers what you planned on the card that month,** and a large return no longer shifts the day fi-fore expects a payment.
+- **A what-if's plan lines count only in the months the what-if runs.**
+- **Delaying a one-time plan item no longer changes its matching text,** so it still finds its charge.
+- **Plan import skips a line you already have** when the file gives no start month.
+- **An unreadable date in an import** shows the date from your file and the format fi-fore expected.
+- **Charges with no account** count as cash in the monthly totals.
+- **A loan you never import into** no longer shows under Needs you on Home.
+- **Closing an account** opens on today's date in your household's time zone.
+- **Trying a change on the Needs card** reads a blank amount as unchanged, not $0.
+- **On a phone,** Budget Rules fits the screen and row menus open above the bottom bar.
+- **Year labels on the net worth chart** no longer overlap.
+- **A failed read of a month's budget** shows an error instead of wrong totals.
+
+## [0.16.0] - 2026-12-22
+
+Check-in, Trends and Outlook replace Days, Month and Year, with a month in review you can check in and keep a note on, a page for each account, track a home or a car you own, and Outlook that grows each account at its own rate.
+
+### ⚠️ Breaking: you can't go back to 0.15.1 after this update
+
+- **Once 0.16.0 opens your data, fi-fore 0.15.1 and earlier won't start with it,** and a backup made with 0.16.0 restores only in 0.16.0 or later. If you might want to go back, make a backup under Setup > App > Backup & Restore before you update.
+
+### New
+
+- **A month in review.** When a month ends and nothing is left to review, Check-in says it is all checked in. Open its review for a headline, Money in, Spent, Saved and Unplanned vs plan, the ratio against your plan and the month before, what went over plan, under plan or missed, and what it did to your plan for the year. A month with new charges goes back to review, and when you check it in again the review says what changed. Each review ends with a note of your own. Trends marks checked-in months with a tick, and Outlook counts them.
+- **Track a home or a car you own.** On Accounts, Add something you own gives a home, a car or another thing a value and an optional loan. It counts in net worth and shows its equity against the loan. Things that share a loan read their equity together.
+- **A page for each account,** opened from its name. It shows what the account holds or owes, its statements with Add a statement, and its latest transactions. A loan's page tells you what you owe now, after each payment, and when it pays off. A card's page replaces Credit View and says when the next payment comes.
+- **Outlook grows each account at its own rate.** Set Grows on an account page, or leave it on the default. Homes gain and cars lose value at a rate you can set. Outlook's net worth chart stacks your money by account, and a click or tap on a year lists each account's balance and growth.
+- **Income Growth Rate** in projection settings. Outlook grows income each year by it, starting at the inflation rate. Set 0% for flat income.
+- **Update plan shows the months behind the number:** a bar per month, this month so far, and your plan line. Pick the average, the highest month or another amount, and the month it starts from. Save offers Undo.
+- **Skip, Change from and End after** in each plan item's ⋯ menu, for the month you are looking at, each with Undo.
+- **Replace or Keep both** when you match a charge to a plan item that already has one: replace the old charge, or keep both as a split payment.
+- **Import anyway** on an Already here row in the import preview, to store it as a new charge.
+- **Import suggests accounts** when a file names its own accounts, with a tag saying why: Same name, Your one credit card, or No match.
+- **Merge into…** in a category's ⋯ menu retires a category you have used. Its charges, plan lines and rules move to the category you pick, with Undo. Delete stays off with a reason.
+- **Category rules show on the category they file into.** Each category row says its rule with a pencil, and a With rules chip lists them. Before you save a rule it says what it matches now and what Save moves.
+- **Categories gets a To sort chip** with one row per merchant that has no category. Choose a category and tick Always file here to file its charges and make the rule in one step.
+- **Trends shows where Wants money goes:** by category and merchant, with each share and how it compares with the average month.
+- **Try a change on Trends' Needs card** previews A roommate, A cheaper place, A cheaper car or Another way to get around, with Needs before and after. Keep it as a what-if if you like it.
+- **What-if starters** for A roommate, A cheaper place, A cheaper car and Another way to get around, filled with your own plan lines.
+- **Offer to raise the parent budget** when you remove a subcategory budget, with one Undo for both.
+- **Trends' Spent row opens Transactions** on this month's Unplanned charges.
+- **Outlook and Trends link to each other:** a year opens Trends on its 12 months, and a Trends month heading opens Check-in on that month.
+- **A copyright line on About,** and Ask us at the end of the sidebar and in the phone More menu.
+
+### Changed
+
+- **Days, Month and Year are now Check-in, Trends and Outlook** in the sidebar, the phone bar, page titles and links. Old links still work.
+- **Outlook is one page:** the plan's net worth chart with the 50/30/20 split by year beside it, assumption chips you edit in place, and a row per year that opens to its months. The old lenses, Budget History and Projection Settings open it.
+- **Outlook's baseline and Where Savings leads follow your plan,** so a line that ends stops counting after its last month. Later years count Income and Expenses the same way as this year.
+- **Adding a what-if to the plan** asks From which month, says what will change, and offers Undo.
+- **Accounts opens on your net worth** in one sentence, with cash, investments, cards and loans, then one compact row per account in groups.
+- **The ratio counts typical spending still to come** for categories with no plan, shown hatched and labelled "typical, not planned". It shrinks as the month's days run out, and leaves out history a past budget already covered.
+- **Nested budgets count each charge once,** toward its nearest budget. Food's own budget reads "Food, other" when Groceries has its own.
+- **Needs review groups No plan item yet by category,** with a budget for the group.
+- **An off-amount row shows Accept beside Update plan,** with the charge, the plan amount and the gap stacked like a sum.
+- **An ended month's unseen plan items are called Missed.** They are listed but no longer counted in the review totals, tab pill, month picker or Home.
+- **Importing a folder uses the same steps and check as one file,** with Skip this file, a Rows check per file, and one Undo for the whole folder.
+- **SimpleFIN is named on every sync surface,** and each problem links to where you fix it.
+- **Select Transactions ticks only the rows on screen,** not those behind Show N more or in a closed category. The button reads Select transactions.
+- **Categories groups a vendor's charges** into one merchant even when the month, a reference or a payment tail differs.
+
+### Fixed
+
+- **Outlook's figures for the current year** no longer read twelve months of income. They show what has come in, been spent and been saved so far, every charge counts, and Savings moves pair month by month.
+- **A plan item that is only a one-off** no longer leaves its category looking unplanned or over plan.
+- **Closing a category in Needs review unticks its rows,** so N selected matches what you see.
+- **Links in the Import window** such as Needs review and See them in Transactions open in the main window instead of showing "Couldn't open that in the main window".
+- **A phone shows the app at device width,** not a shrunken desktop page.
+- **Check-in's Set a budget button wraps** on a phone, so a long category name no longer widens the page.
+- **A failed first-run import says how many rows were imported** instead of claiming nothing was written.
+- **A failing action now shows its error message** instead of doing nothing, and an unexpected failure shows "Something went wrong. Try again." instead of internal error text, including in bank setup, first run and backup.
+
+## [0.15.1] - 2026-12-16
+
+A new look and pages that open on what needs you: a blue app bar and an easier-to-read font, Days in tabs, Home that answers first, Transactions and Plan items on one compact row, Month rebuilt as trends, What-if over the long run, and Import in four short steps you can undo.
+
+### ⚠️ Breaking: you can't go back to 0.14.0 after this update
+
+- **Once 0.15.1 opens your data, fi-fore 0.14.0 and earlier won't start with it,** and a backup made with 0.15.1 restores only in 0.15.1 or later. If you might want to go back, make a backup under Setup > App > Backup & Restore before you update.
+
+### New
+
+- **Import a file in four short steps:** File, Accounts, Columns, Rows. Drop a file and fi-fore skips every step it can answer: a file that fits an account's saved layout goes straight to its rows. Rows shows each one as it will land, with chips for New, Needs a category, Already here and Can't read.
+- **Undo a file import.** The import result says how many rows were added and offers Undo. Undo removes only the rows still as imported, and keeps any you have since edited, categorized, reviewed, labeled or matched.
+- **Month shows your trends** over 6, 12 or 24 months: the 50/30/20 ratio by month with money in, spent, saved and cash, months side by side with Update plan and Add to plan where a month drifted from the plan. The overview chart comes first.
+- **What-if shows the long view first:** one sentence on what a change does, net worth by year to ten years out for the plan and each what-if, and the Needs, Wants and Savings split beside it. Compare up to three what-ifs, or see them together.
+- **What-if starters** for a child, a car, a home, a job loss and stopping work lay out the plan lines the event touches. You fill in the amounts.
+- **Savings goals.** Name a goal with an amount and a month, and fi-fore adds one monthly Savings plan item that reaches it, then shows saved so far, what's left and when you'll get there. Open it from the Plan items menu.
+- **A plan item has a Name** as well as its Transaction matching text, so it can read "Household supplies" in your lists while matching "AMZN MKTP US" at the bank. Existing items keep their text as matching text until you add a name. Plan import and the Excel download carry both, and a template with only a Name column fills both.
+- **Find match is back** in each plan item's ⋯ menu, for the month you are looking at.
+- **Investment accounts show what they're worth.** A linked brokerage account takes its value from the bank, so market changes move net worth, and Accounts lists each position under the account.
+- **SimpleFIN can sync every 8 hours** instead of once a day, and Sync now is always yours to press. fi-fore shows how many requests it has sent SimpleFIN in the last 24 hours and holds a sync before SimpleFIN would disable your connection. SimpleFIN's own warnings now reach you.
+- **Each sidebar account shows how it updates** (sync, file or bank website) and opens a card with its last import, newest transaction and the one action that updates it. A sync box at the end of the sidebar says how fresh each bank is and carries Sync now.
+- **When a bank won't link,** Connect bank names it, says what happened in plain words, and offers to fix it at SimpleFIN or bring it in by CSV instead.
+- **Home says how many months of Needs your cash covers,** and how long since your last check-in.
+- **Days lists recurring charges no plan item covers** and what they cost a month, by category, each linked to its transactions.
+- **A category budget that runs over its amount,** or ends the month under it, joins Needs Review's Off its plan amount group, with Accept and Undo.
+- **The category picker filters as you type,** shows the category tree, and Enter saves.
+- **Every Setup page and first-run screen opens with one line** saying what it does for you.
+
+### Changed
+
+- **Categories lists one compact row per category,** opening on the ones in use, with search, Show chips and Undo for add, rename, move, bucket change and delete. A category's bucket is now set here, from its row; Budget Rules links here instead. Categories you have never used show grey, in the list and in every category picker.
+- **Delete is off for a category plan items use,** and says how many, so deleting it can't leave those plan items without a category.
+- **A new look:** a blue app bar with the fi-fore name and tagline on every page, all text in Atkinson Hyperlegible Next (bundled, nothing fetched) so look-alike characters like I, l and 1 stay distinct, a cool blue-grey page with soft cards, and new bucket colours: petrol for Needs, deep violet for Wants and orchid for Savings. Colours you picked yourself stay.
+- **The page name sits in the app bar,** and Days, Month and Year share one period row with steppers and tabs.
+- **Days opens in tabs:** Cash, Needs review, Ratio and Categories, starting on Needs review while it has items. A large month header says which month it is and how far through it you are.
+- **Days' Cash is three tiles,** Money in so far, Money out so far and Cash now, each against the plan, with what is still to come listed by date.
+- **Home answers first:** one sentence on whether the month is on plan, the Cash tiles, and one Needs you list.
+- **Needs review groups rows by what fi-fore thinks happened:** Match suggested, Looks like a transfer, Off its plan amount and No plan item yet, each row with one main button and an Other menu. A suggested match shows why, with the words and amounts both sides share, and Accept all (N) sits in its group's header.
+- **Picking a bucket on a row asks** whether it's for every charge in that category or this charge only.
+- **Transactions uses one compact row** with a status tag in Days' words and one button where there is work. Search, Filters, Sort and Show chips sit at the top, and a link, reload or Back keeps your filters.
+- **Plan items opens on the lines that need a decision,** on the same compact row, with search, filters, grouping and Undo on delete. Recurring items found in your history now live on this page as From your history.
+- **Month's old reports moved.** Monthly Dashboard, Monthly Summary, Month in Review, Category Details and the Charges and Cash tabs open Month instead, and one month's Mix opens from How it adds up on Mix by month. Credit View is under Accounts, Monthly Detail opens Transactions for that month and category, and Days > Ratio carries Room to spend.
+- **Years > Charges lists the year's months** with Coming in, Spending and Saved, each opening that month's plan items.
+- **Budget History is retired;** the ratio by month is on Month and Years > Mix. Surprises moved to Budget Rules and Time zone to Setup.
+- **You no longer set a cutover date** when linking a bank. fi-fore works out where your imported history ends at each sync.
+- **Open bank site opens that account's bank** in the bank browser, and account update actions open the Import window at that account.
+- **The Overview shows one Net row** instead of three identical ones.
+- **Closing an account that still holds money asks first.**
+- **Dialogs keep keyboard focus inside them,** and Escape closes them.
+- **Tighter security:** the desktop app opens only the request email link, contacts only exact listed hosts, and checks its bank download folder before using it.
+
+### Fixed
+
+- **A CSV re-import no longer stores a charge twice** when the bank spells the merchant differently, such as NEIGHBORHOOD GROCER #12 and Neighborhood Grocer. The preview names the stored row it matched.
+- **Paired transfers no longer count as uncategorized** or appear in the repeat-merchant list.
+- **An account's Off by compares a statement with the previous one,** so an opening balance no longer reads as a discrepancy.
+- **Income not yet due reads "N of M deposits arrived"** instead of "short" before payday.
+- **A category's running total isn't flagged below plan** while the month is still open.
+- **Home's "N to review" counts a suggested match once,** the same as Days.
+- **The churn warning shows only on an open month,** when money out passes the cash you started with.
+- **An overdue card payment isn't taken from cash twice** when the payment already left your bank account.
+- **A new household's Transactions show the bucket** Days does, not "-".
+- **A custom bucket's colour shows on rows,** not grey.
+- **Labels typed before an edit dialog finished loading are kept.**
+- **An import whose rows were all already stored, or made on first run,** counts as a fresh update for that account.
+- **Back no longer reloads Home over the page you returned to.**
+- **Save as image on the Ratio card opens at once** on a busy computer.
+- **The 32 and 64 pixel app icons are no longer blank** on macOS and Linux.
+- **The dashboard chart no longer overflows a narrow phone screen.**
+
+## [0.14.0] - 2026-11-30
+
+Your plan in one place and your cash easier to trust: the forecast is now the Plan, Cash Status shows how every number adds up and what it leaves out, card payments are worked out from your history, and you can import, label, export and back up your data in more ways.
+
+### ⚠️ Breaking: you can't go back to 0.13.0 after this update
+
+- **Once 0.14.0 opens your data, fi-fore 0.13.0 and earlier won't start with it,** and a backup made with 0.14.0 restores only in 0.14.0 or later. If you might want to go back, make a backup under Setup > App > Backup & Restore before you update.
+
+### New
+
+- **The Ratio card on Home and Days has a view switcher:** Targets, Scorecard, Gap and Columns. Targets shows each bucket against its own target line, with dollars and points over or under. Scorecard lists Target, Plan, Actual and vs target in dollars. Gap shows how far each bucket is from target. The card remembers your choice.
+- **Save your ratio as an image.** The Ratio card has a Save as image button. The picture is made on your computer, shows only the month, the Needs, Wants and Savings shares and the fi-fore name, and can be saved or copied.
+- **Import your plan from a spreadsheet.** On the Plan items page, and on the first-run screen, choose a CSV of planned items and review a preview before anything is saved. Rows it can't read are listed, and Undo removes exactly what was added.
+- **Recurring items found in your history.** After a CSV import, fi-fore lists charges and deposits that repeat and aren't in your plan yet. Add one, Add all, or Dismiss, each with Undo. Nothing joins the plan without your choice.
+- **Download as Excel** under Setup > App > Backup & Restore: one workbook with your plan, each month's plan against actual, every transaction, and your monthly 50/30/20 readings.
+- **An optional passphrase for backups.** Set one when you save a backup and fi-fore encrypts the file. Restoring it asks for the passphrase. A forgotten passphrase can't be recovered by anyone, and fi-fore 0.13.0 and earlier can't restore an encrypted backup.
+- **Custom labels** on transactions and plan items. Add as many as you like, filter Transactions by a label, and a transaction shows the labels of the plan item it matches until you give it its own.
+- **Add account** on Import and Accounts: connect with SimpleFIN, or add the account by hand.
+- **Close an account with a date.** Its history stays and counts for earlier months. From the close month it leaves Current Cash and projections, and sync stops. Closed accounts sit in their own table, with Reopen and Delete.
+- **Loans on Years.** Mark a credit account as a Loan with its interest rate and planned payment. Years pays it down month by month in a new Loans column, and a line under Key Assumptions says how cards are assumed to be paid.
+- **Cash Status shows how it adds up.** Every card opens a How it adds up list of the rows behind its number, and Current Cash names each cash account with where its balance comes from: your bank, your statement, or your entries.
+- **Cash Status says what it leaves out.** Notes name a plan item that is past due and not matched yet, pending spend the bank hasn't posted, and an account whose cash is stale. A line shows where fi-fore's cash and the bank's balance differ.
+- **Actual Net explains its gap to the plan.** Its dialog ends with Against the month plan: what isn't in the plan, what came to more or less than planned, and what was planned but not seen.
+- **Card payments from your history.** fi-fore works out each card's payment day (a day of the month or every few days) and which account pays it. Days, Home and Month > Cash take the payment from cash on that day. Accounts and Credit View describe each card's habit and say when a payment is overdue.
+- **Month > Mix and Years > Mix read the ratio for you.** Month Mix has one line under the ratio naming the largest gap and what makes it up, with links to the rows. Years Mix names the first month the plan crosses the standard and the plan items behind it.
+- **Household time zone** under Setup, for server mode. A household's day and month follow its own zone, so a plan item isn't shown as past due a day early.
+- **Check for updates when fi-fore starts** under Setup > What leaves this machine can be turned off. Desktop only.
+- **Ask us:** About and the Help menu show an address to request a feature or report a problem. About also shows the license, AGPL-3.0.
+- **A new fi-fore logo and app icon,** in the sidebar, the browser tab and the Windows, macOS and Linux installers.
+
+### Changed
+
+- **Forecast is now called Plan.** The Forecast page is now Plan items in the sidebar, with the subtitle "Your budget and forecast in one: what you expect to come in and go out." Add plan item, Edit plan item, Unmatched plan items, Planned Revenue and Planned Expense follow it on Days, Needs Review and the check-in. Your items are unchanged.
+- **Cash Status shows Actual, Remaining and Original rows.** Actual is what has been imported, Remaining is the plan still to come (it gives Projected EOM), and Original is the whole month's plan (it gives the new Planned EOM). Past and future months show Actual and Original.
+- **Import is in the sidebar,** above Transactions, and no longer in the Days sub-nav. The repeated Import heading on its pages is gone.
+- **Needs Review and Show reviewed list each item on one full row.** The full description, account, type, category and bucket show without a click, and each row has text buttons (Find Match, Create plan item, Mark as transfer, Mark as reviewed) instead of icons.
+- **The Ratio card opens straight on the view switch,** with no Plan/Actual/Target key above it. A month whose plan items sit in no bucket says so, with a link to assign them.
+- **Home stacks Ratio, Cash Status and the Monthly Financial Overview full width.**
+- **A future month shows only the plan.** Month's overview cards lead with the plan, the category table has a single plan column, and balances read "opening (projected)" and "planned" instead of Actual.
+- **Moving money out of cash to a card or an investment account counts as outflow** in Cash Status. A move between two cash accounts counts as neither.
+- **One staleness rule for cash.** An account not updated in over 3 days is flagged on Home's Next step and in Cash Status alike, and Home names a stale account once. Current cash as of reads as a short date, such as Nov 26.
+- **SimpleFIN accounts that look like retirement or brokerage accounts** are preselected as Investment.
+- **Years says income stays flat** while spending is inflated, under Key Assumptions.
+- **Backup and import dialogs reopen in the last folder you used.**
+- **Colors are the same on every screen.** Errors, warnings and success messages share one look, and green no longer marks totals that aren't good news.
+- **The update check sends nothing that tells one install from another,** and What leaves this machine lists the hosts updates really use. The desktop app contacts only the hosts on that list.
+- **The desktop app runs on a newer Electron,** with its security fixes. Your saved SimpleFIN connection keeps working.
+- **First run opens with the tagline** and says your data stays on this computer.
+- **The window title reads fi-fore** before the first page loads.
+
+### Fixed
+
+- **Savings moves count once and in the right place.** A contribution whose two sides land in different months is no longer counted twice, a contribution to a cash savings account stays in cash, and a planned deposit into an investment account grows as investment on Years.
+- **A future month starts from today's balance** plus the plan for the months in between, and a quiet past month carries the last balance instead of a blank.
+- **Moving money to savings no longer counts as income and spending** in Cash Status totals or the average daily spend.
+- **A bank-linked account stays at the bank's balance** after a history backfill, a CSV import of recent rows, a sync during an import, or deleting its last statement balance. A charge posted later the same day no longer shows as a gap.
+- **A SimpleFIN charge made late on the last day of a month lands on that day and month,** not the next.
+- **SimpleFIN rows that couldn't be read** are counted in the sync summary instead of silently skipped.
+- **Cancelling a delay on a one-time plan item returns it to its original month.** A cancelled occurrence can't be delayed.
+- **A what-if item on a credit account no longer shows in your cash plan,** and a what-if item stops at its own end month.
+- **Credit View lists 12 distinct months on any day,** shows one heading, and gives one line per card even when two cards differ only by capital letters.
+- **Uncategorized no longer shows as "was:" on a transaction you have categorized.**
+- **A failed first-run import leaves no new account behind.**
+- **Find on page no longer steals focus from the field you are typing in** and keeps working after a page swap.
+- **Create plan item on Month > Summary responds at once** instead of sometimes doing nothing.
+- **Show reviewed > Return to Needs Review lands on the returned row,** or says why it isn't shown.
+- **Folder import reads only the files the folder listing showed.**
+- **Cash Status note links are large enough to tap on phones.**
+
+## [0.13.0] - 2026-11-24
+
+Every forecast in one place: a Forecast page to review, edit and reconcile each item, bills that repeat every few months, Home led by Cash Status and the month-by-month overview, and a sample household to explore first.
+
+### ⚠️ Breaking: older versions can't open your data after this update
+
+- **Transactions are now linked to their account directly instead of by its name.** After the update, fi-fore 0.12.0 and earlier won't work with your data, and a backup made with 0.13.0 restores only in 0.13.0 or later. If you might want to go back, make a backup under Setup > App > Backup & Restore before you update.
+- **If some transactions name an account you don't have, the update finishes in two steps.** fi-fore opens as usual and Home says "N transactions name accounts you don't have yet" with Link them. Accounts lists each name with a Create cash account button. Once every name has an account, the update completes the next time you start fi-fore. Nothing is deleted while it waits.
+
+### New
+
+- **A Forecast page lists every forecast item in one place.** Open it from the sidebar. Filter by month, account type, frequency and category, and group by Category, Bucket or Frequency. Each row shows the months it lands in this year and whether this month's charge was seen, with Find Match for one that wasn't. What-if items can be shown alongside, read-only.
+- **Bills that repeat every few months.** Choose Every few months and a first month in the forecast dialog, including Create Forecast from a transaction. The first month is suggested from the run of past charges, and Needs Review reads "every 2 months".
+- **One forecast dialog everywhere:** Add, Edit, Create Forecast from a transaction and Credit Spending's payment forecast. Edit shows when the charge was first seen, the suggested start, the last charge and the recent average, with Use last and Use average.
+- **Home leads with Cash Status and the Monthly Financial Overview.** Cash Status from Days takes the place of Where am I now. Beside it, Income and Spending bars with a Net line run from three months back to six ahead: past months solid, this month as Now, later months as plan. It takes the place of Where am I headed.
+- **Drill into a bucket.** Click Needs, Wants or Savings under the Ratio on Home or Days, or a bucket in Month > Mix "How it adds up", to see its categories largest first, each with its share, a six-month trend and how much of it is recurring.
+- **Where Savings leads on Year > Cash.** Under the net worth chart, today's Savings share and the 20% standard each show where they lead by the end of the range, and what the difference is worth a year.
+- **Explore with a sample household.** Offered on first run and under Setup > Sample household. A banner says nothing in it is real, Reset sample rebuilds it, and Back to my data returns to your own.
+- **What leaves this machine,** under Setup > App, lists everything fi-fore can contact, what is sent and when. There is no telemetry and no AI service.
+- **The sidebar flags accounts that need attention:** a login that needs reconnecting, an account never imported or not updated in over 7 days, and a cash balance below zero. Each flag links to its fix, and a collapsed group shows how many. Hovering an account shows its last transaction and when it last updated.
+- **Home's Your data shows one row per account,** with its state and one action (Reconnect, Import or Sync), the accounts that need you first.
+- **Resize the sidebar** by dragging its edge. fi-fore remembers the width, and a double-click resets it.
+- **Type to filter** any long category dropdown.
+- **A trail under the page header shows where you came from** after you drill down. Click an earlier step to go back with your filters kept.
+- **Set a category's bucket** from the Edit Category dialog.
+- **Manage accounts shows each SimpleFIN login** and, when one fails, which one and why.
+- **Accounts names the transactions whose account doesn't exist,** with Create cash account for each.
+- **Month > Charges reads as plan against what was seen:** each charge shows its Planned amount and when it was Seen, or Not seen yet, with its bucket and account type.
+- **Needs Review shows an unmatched plan item's past charges,** and an Off-amount group lists matched charges far from their plan amount, with Accept and Undo.
+- **Find Match says which month's forecast a match lands in,** warns when that forecast is already matched that month, and marks each row as Forecast or Transaction. A match that crosses a month edge is explained on both months.
+- **The Categories header says when income is still to come,** for example "2 income open", outside the spending Total.
+
+### Changed
+
+- **The 20% bucket is named Savings again** everywhere you see it.
+- **The Ratio on Home and Days shows Forecast and Actual columns against each bucket's target line.** Actual is solid for what was spent, with plan still to come hatched on top. On Month > Mix, the current month is one bar: solid for spent, hatched for still to come.
+- **Days no longer has a To look at list.** Off-amount charges are in Needs Review, and missing plan items are its unmatched rows.
+- **Month opens on its Overview.** Future months show the balance With typical unplanned, which is your average spending in categories with no forecast, beside the Plan line. The row links to those transactions.
+- **Transactions is in the sidebar,** above Forecast.
+- **Transactions filters are grouped** into Period, Account, Category and Search, and active filters show as chips you can remove, with Clear all.
+- **One getting-started checklist for everyone.** The guided or unlocked choice is gone, and new households open on Home.
+- **Deleting a statement balance or seeding accounts offers Undo** instead of asking first.
+- **Cash Status cards mark actual with a solid stripe and forecast with a dashed one.**
+- **Mix's Needs come first card states the gap as four facts,** one per line.
+- **Sidebar account rows fit on one line** in whole dollars. The hover shows cents.
+- **Pages load faster,** especially Transactions, Days, Home and Month.
+- **The desktop app only answers on this computer,** and refuses requests from other websites. Its window now opens on 127.0.0.1, so view choices remembered in the window, such as a collapsed section, start fresh once. Your settings are kept.
+- **The desktop app runs on a newer Electron,** with its security fixes.
+
+### Fixed
+
+- **Deposits left Uncategorized count as income on every page,** including Days, Month > Mix, Home, Month in Review and the Forecast page. A refund tagged to an expense category reduces that category.
+- **Every spelling of Uncategorized shows as one row** on Categories.
+- **Projected EOM, the Month view balance and Year > Cash no longer count a plan item already paid this month twice.** Future Cash and Credit Totals carry on from this month's forecast.
+- **A paid plan item is recognised more reliably:** a charge in a subcategory pays its parent's plan item, a reviewed charge pays its category's open item, transfers are skipped, and another payee's deposit no longer counts as a recurring income item that hasn't arrived.
+- **Money planned into Savings counts as saved,** not spent, in Year > Cash and Month > Cash totals, and once when its two sides sit in different categories.
+- **Yearly, quarterly and one-time items appear only in the months they occur** on Credit Spending, What-if and Year.
+- **Delete, Edit and Statement balance work for Credit and Investment accounts** on the Accounts page.
+- **An account with a statement balance of 0** shows 0 instead of the sum of its transactions.
+- **Account names padded with tabs or odd spaces link to their account,** and Seed from Transactions makes one account per name, whatever its spelling.
+- **A refused account action shows the reason on the page.**
+- **Add older history says when a file has no rows for that account.**
+- **Create Forecast from Category Details preselects the category and account type.**
+- **Edit on one of two look-alike subscriptions shows its own First seen date.**
+- **Categories refreshes in place after a match picked in Find Match.**
+- **A bucket only the forecast has still shows on the Ratio,** and Current reads "no plan this month" when the month has no plan items.
+- **The Transactions account-type filter keeps transactions whose account isn't set up yet.**
+
+## [0.12.0] - 2026-11-16
+
+Your ratio, read at a glance and traced to its numbers: Home and Days show the Forecast, Current and Target 50/30/20 side by side, every figure opens "How it adds up", and Days now flags what surprised you and lets you fix it in place.
+
+### New
+
+- **A Ratio card on Home and on Days.** It shows Forecast, Current and the 50/30/20 Target side by side for the month you are looking at. Past months use actuals only. Months > Mix has a collapsed "How it adds up" for each block, with each category linked to its transactions (or, for the Forecast, to its plan items).
+- **Compare your mix with households like yours.** Pick a yearly household income band under the Mix chart to see that band's average next to your Needs, Wants and Invest shares. The band is a share of income before taxes, and your ratios use take-home pay. A "Needs come first" card appears on Mix when your Needs have run above your band for three months.
+- **Days flags what needs a look.** A "To look at" list shows charges not in your plan, charges above or below their plan amount, and plan items that have not shown up. Each row has a one-click fix with Undo. Set how far off a charge can be before it is flagged under Setup > Plan > Surprises (10% by default).
+- **Change a forecast's category from its line on Days.** A pencil on a missed forecast line opens a picker. A recurring forecast asks whether to change the whole series (the default) or this month only.
+- **Forecasted income on Days.** The Categories section has an Income table under spending, with Arrived, Plan and a "short" or "extra" difference.
+- **Accept all suggested matches in one click,** with Undo. Weak suggestions are hidden in Needs Review, and each row has one main action.
+- **A bill whose description changes every month still matches its plan item.** A policy number, reference or date at the end of the description no longer keeps the bill from matching.
+- **Set, edit and remove a category budget from Days in two clicks.** Budgeted rows show a pace tick and "ahead" or "under pace" wording, and past months read "Closed $38 under". Categories shows which categories carry a budget, with a Set plan button.
+- **Recent matched actuals show beside a forecast amount.**
+- **Months shows the big and irregular items coming up,** and Home's "Where am I headed" lists its top Coming up items.
+- **Create Forecast suggests a start month** and shows the evidence for it.
+- **Assign unassigned income to a bucket from the Mix footnote.**
+- **fi-fore opens on the landing page you saved.**
+
+### Changed
+
+- **Needs is teal, Wants violet and Invest burnt orange,** and money is neutral: no green income or pink money out. The Needs and Invest fills are darker so their white labels are readable.
+- **The Days month arrows stop at the first and last month with transactions,** with a note ("Oldest data" or "Latest data") under the bar.
+- **A charge you have paid but not yet matched to its plan item counts once,** in the Current ratio, in the cash outlook and in To look at, instead of twice.
+- **Refunds reduce their category in the Mix ratio,** and spending with no category is no longer counted as "Income not spent".
+- **Each page has one title.** The active sub-nav item is accent and bold.
+- **A below-zero Projected EOM shows in danger text,** and a future month's Cash Status is projected through the months in between.
+
+### Fixed
+
+- **Saving or deleting a forecast item shows the real error message** (for example "Start month must not be after the end month"), and bad forecast input is answered as a bad request instead of a server error.
+- **Days Starting Cash for your oldest month** works out from the statement balance instead of showing N/A.
+- **An account synced today no longer reads "stale" on Home.**
+- **Categories, Month in Review, Needs Review and Charges rows fit a phone screen** without scrolling sideways.
+- **Needs Review keeps its state after a category change,** and Days refreshes after an inline Confirm.
+- **Undo on a removed category budget restores its links.**
+- **The Years Base Projection line is drawn dashed,** as a plan.
+
+## [0.11.0] - 2026-11-11
+
+A weekly check-in, end to end: Home tells you where you are and where you're headed, bank balances are checked on every sync, and the month and year pages show the plan next to what happened.
+
+### New
+
+- **Home is the landing page.** It answers "Where am I now?" and "Am I on plan?", then "Where am I headed?" from your monthly forecast. A next-step strip says what to do next, and "Your data" shows each account's history range and when it last updated. Your mix and data freshness moved here from Days.
+- **Your mix on Days and Month.** A Your mix card shows the month-end forecast ratio, and the Mix lens shows it too. Both read from one verdict, so they agree. A ratio gap says what drives it, and income not yet assigned to a bucket is marked on the bar as counted in Invest.
+- **The 20% bucket is named Invest** everywhere you see it.
+- **Fi-fore checks its balance against your bank's on every SimpleFIN sync.** Pending charges and rows after the bank's balance date are left out of the check. The hint is worded for credit cards ("owed"). A bank that needs a re-login says so and links to SimpleFIN Bridge, and Reconnect opens the institution's sign-in page. Sync now stays available after a re-login is needed. Fi-fore also says how many SimpleFIN charges are still pending.
+- **Backfill history from SimpleFIN a few requests a day** until the bank runs out of history, and **add older history to an account from a CSV**, imported as history.
+- **Reuse your saved CSV mapping** on repeat imports. Folder imports and bank downloads work with accounts that have several mappings, and a file that fails in a folder import is shown as an error in plain words, with its reason.
+- **The import preview leads with its Import action,** with the rows tucked away below.
+- **Account summary in the sidebar** (and in the phone More menu), with the real balance basis as visible text and in its tooltip.
+- **Plan vs. actual on Month in Review.** Month in Review also links from Days and from the Month lens bar, and handles a month not started, money left in the plan, and no "-0".
+- **Years: Charges, Mix and Cash lenses** with a year stepper. The current year comes from the monthly forecast, and the page says so.
+- **Week and the Mix lens have empty states,** and so does the Month Cash lens when the plan has no items.
+- **Delay a forecast into a month.** A recurring forecast delayed into a month is planned and matched there, tagged "Delayed in" on the Charges list, and a delayed-in reconciliation row offers Cancel and Delay.
+- **Create a category inline** in the Forecast add and edit modal.
+- **Undo notice for Mark as Reviewed.** One shared Undo notice replaces the old one.
+- **The Days month stepper stays in the jump-to bar,** and the Days chrome fits a 390px phone (jump bar, check-in strip, Back to Top).
+- **When Days has nothing left to review,** it offers the month-over-month view instead of praise for an empty month.
+
+### Changed
+
+- **A new forecast starts at its oldest matching month.**
+- **Month balances include the bank's opening balance** in the sidebar, Accounts, forecast balances and Days. The statement opening adjustment lands in the account's own first month, and the starting balance is re-derived once no statement balance anchors the account.
+- **Month Cash basis counts child categories** in the needs runway, and says which basis the Projected EOM tooltip uses for past and future months.
+- **The Month Charges list shows the effective plan,** so its rows sum to the cards. Overview variance is hidden for a month not started, and Other Categories variance and percent come from its totals.
+- **A matched-then-cancelled forecast stays in the Days plan.**
+- **The Transactions filter bar updates without a page reload,** and rows with equal values keep a stable order.
+- **The SimpleFIN account mapping intro** matches the New account default, and the old import preview hides while the mapping editor is open.
+
+### Fixed
+
+- The balance projection no longer counts forecasts with no target month in every month.
+- Days Your mix: the forecast row follows the account-type filter.
+- Days no longer praises an empty month in Needs Review.
+- Import reports success when only bookkeeping after the import fails, and takes the statement balance only from rows the import accepted.
+- A header-named Amount column stays an amount when many rows are zero.
+- The Days finish link opens at the top, in a success alert.
+- Forecast review state is kept per occurrence.
+- Days Data Freshness names the stale account.
+
+### Known gaps
+
+- Cancelling a matched delayed-in occurrence drops it from the plan and leaves its match behind.
+- Forecast Delay and Cancel validation errors return a server error instead of a clear message.
+- The landing-page preference is saved but not read at app start.
+
+## [0.10.0] - 2026-11-04
+
+Categorization you can trust: rules tell you what they will do before they do it, and you can change or undo them.
+
+### New
+
+- **Change your rule.** When you hand-edit a row that a rule filed and pick a different category, the offer reads "Change your rule for "VONS" to Dining?" and says how many transactions will change. Update rule moves the rows that rule set; rows you categorized by hand stay where they are. "Just this one" files only that row. Undo puts the rule back and returns the rows it moved to the category the bank gave them.
+- **Add and edit rules on the Category rules page.** Add rule opens a form with a live "Matches now" count as you type. Each rule has an Edit button. If you change a rule's category and it had set transactions, fi-fore asks "Change N transactions from A to B?" with Change them or Only new imports. A duplicate pattern shows its message in the form without losing what you typed.
+- **The rule offer says where the money lands.** "Groceries counts toward Needs", with "Assumed" when fi-fore picked the bucket for you (also when the bucket comes from a parent category fi-fore assumed), or "Paycheck counts as income". When rows would change bucket, it adds "moving $1,204.00 from Wants to Needs".
+- **Name your repeat merchants.** After an import or sync, the summary says "86 transactions have no category. Name your repeat merchants". The link opens Transactions with those rows grouped by merchant, most rows first. Pick a category for a group to save a rule and file all its rows. When a group's pattern would also catch other merchants' rows, it says so first ("Also matches 4 other transactions, like ...", "Review first: it also covers ..."), so you can name the longer merchant first. Undo restores the rows.
+- **Transfers between your accounts pair themselves on import.** When one account's charge matches another account's deposit to the cent (Checking −$50, PayPal +$50), the two are paired as a transfer and show under Transfers with an "Auto-paired" tag and an Unpair link. Unpair undoes it, and an import won't pair those two again. The PayPal payment to the vendor stays in Needs Review. Only unique matches pair: an ambiguous one shows as "Looks like a transfer" with Pair and Not a transfer, and transfers already in your history appear the same way, with Pair all when there is more than one. Existing transactions are never paired without your say.
+- **The Import window says what is missing before a bank can be downloaded from.** The Download card reads "PayPal has a login URL but no account. Link one" or "Ready: PayPal", with a "Bank added ✓ · Account linked ✗ · Ready to download" line. A bank with a login URL and no account shows Create account on Bank Setup, then offers Open in bank browser. The bank browser shows three steps (Log in, Download your statement as CSV, Confirm columns), labels each tab with its account, and sends a download to the tab's account without asking when the bank has only one.
+- **Import summaries say how many rows need a category,** with a link to them. This covers CSV upload, folder import, the bank browser and SimpleFIN sync. With nothing to categorize, the sentence isn't there.
+- **Uncategorized in the Transactions category filter.** Pick it to list the rows that have no category. A row you give a category leaves the list on the next load.
+- **A real category hierarchy for new households.** Home (Home Mortgage, Rent, HOA and more), Food (Groceries, Restaurants, Meal Delivery), Medical, Entertainment, Transportation, Family, Shopping, Bills & Subscriptions and Services (memberships and identity services such as AAA), each leaf already in Needs, Wants or Savings and marked Assumed until you confirm it. A bank's "Mortgages" lands in Home Mortgage, and "Healthcare/Medical" in Medical.
+- **Move an existing household to the new categories.** On Setup > Categories, "Starter categories have a new layout" says how many of your categories can move under Home, Food, Medical and more. Review changes opens a preview of every rename (Mortgages becomes Home Mortgage) and every category it would add, Services included, each with a checkbox and the bucket it counts toward. Apply changes at once, or Keep my categories. Nothing changes until you press Apply. Renames keep your transactions, forecasts, notes and rules; a bucket you chose stays as it is; a name you already have is skipped and listed under Not offered; a starter category you deleted is not brought back. Lines you leave unchecked are not offered again.
+- **The Categories list shows where each category counts.** A category with no bucket of its own shows its bucket and "inherited from Entertainment". A parent whose children are in different buckets shows "Mixed", with a hint about where rows filed directly under it count. Assumed shows wherever the bucket was picked for you.
+- **Category sync says what it did.** "Synced 3 new categories. fi-fore picked a bucket for each (shown as Assumed). Confirm or change them below."
+
+### Changed
+
+- **The rule offer is easier to notice.** The bar is tinted with a thick left edge and a "Rule suggestion" label, and it slides in once (not with reduced motion).
+- **Days updates in place** when you change a category or apply or undo a rule. The page doesn't repaint: your scroll position, the Jump to bar and collapsed groups stay.
+- **Cash Status shows the whole plan for a past or future month.** A fully reconciled month used to show $0 forecast; now its Forecast Revenue, Expense and Net show the plan, labelled Month plan. The current month still shows what remains. The burn-rate strip uses the same words: Month plan for past and future months, Forecast remaining for the current one.
+- **Uncategorized means no category.** A row filed under an existing category is never counted as needing one, even if that category has no bucket. The bucket filter's "Uncategorized (defaulted to Wants)" now reads "No category".
+- **Filtering by a category fi-fore doesn't know matches its exact name,** not any category containing the text.
+- **The import preview no longer lists a bank category as new** when one of your rules files those rows somewhere else.
+- **The desktop Import window offers Open bank browser** (or Set up a bank) next to SimpleFIN and Import a CSV.
+- **Forecasts created from a transaction start in that transaction's account type,** so a credit row gives a Credit forecast.
+- **The SimpleFIN account mapping step has Cancel,** which goes back without saving.
+
+### Fixed
+
+- Needs Review tables (Unmatched Forecasts and Unmatched Transactions) stay inside their panel from phone to desktop widths, and the Action buttons stay reachable.
+- A failed hand-off to the main window from any Import page shows its error; the Import hub used to fail silently.
+- Set up a bank in the desktop Import window opens Bank Setup in the main window. It showed a hand-off error, so a new bank's CSV couldn't be imported against a bank.
+- Clicking a category on the Month dashboard lists that month's transactions, from the 1st. East of UTC it started on the last day of the previous month.
+- Moving a category under a parent with a bucket now updates the bucket of the category's children straight away, so the bucket filter and the Mix Review link agree with the Categories list.
+- The Categories create and edit forms close after a successful save, so you see the updated list.
+- The Categories list keeps its bucket badges, Assumed marks and Confirm buttons after you create, rename, move or delete a category.
+- Deleting a category that Undo would restore a transaction to is refused, with the number of transactions, so Undo never points at a missing category.
+- Scenario items keep their notes and target month in the right fields.
+- The Transactions category filter lists "All Categories" once, not twice.
+
+### Known gaps
+
+- The cash-flow in and out totals still count both sides of a transfer.
+- Rules you saved before this version keep the match type they were saved with.
+
+## [0.9.1] - 2026-10-31
+
+0.9.0 was tagged but never published, so these are its changes, first available in 0.9.1.
+
+### New
+
+- **Connect your bank with SimpleFIN.** On Import, paste your SimpleFIN setup token, click Connect, then Link accounts and sync. Accounts with no name match start on New account, with SimpleFIN's name and a guessed type, so saving without reviewing creates them. Change a row to skip it or link an account you have. A new account's first sync brings in the last 240 days; if SimpleFIN may have older history, the account says so, and a CSV import fills the gap. Linking an account that already has CSV history starts after its last CSV row, and a sync that still brings in rows matching your CSV says how many.
+- **SimpleFIN syncs at most once every 24 hours, and that includes Sync now.** Sync now turns off with "Next sync in 22h" until the window passes. fi-fore also syncs once, quietly, when it opens and your bank data is a day old. A failed sync isn't retried for 24 hours; entering a new token clears that. If one bank needs a fresh login at SimpleFIN, only that bank's accounts show the error. The Days check-in strip shows "Synced today · next 22h", or "Bank data not updated" when the last attempt failed.
+- **One Import page for every way in.** Import opens "Get your transactions" with Sync, Download and CSV. Once you're connected it leads with SimpleFIN, when it last synced and Sync now. Download says when it can't run, either because you're on a server or because your bank has no login address, and links to Bank setup. Clicking Import again brings the open Import window to the front instead of opening another.
+- **Always categorize.** After you change a transaction's category, on Transactions or in Needs Review, fi-fore offers a rule for its description and says how many other rows it would change. The pattern is filled in with the description minus trailing numbers and dates ("VONS #2103 05/12" becomes "VONS"), you can edit it, and the count and a few examples update as you type. A rule matches any description that contains the pattern. A rule leaves rows you categorized by hand alone, and Undo removes the rule and its changes. Every import then applies your rules, and the result says "N categorized by your rules". The new Category rules page in Setup lists each rule with how many transactions match it now. Remove acts at once and offers Undo. Deleting a category your rules use is refused, with a link to those rules.
+- **Starter categories.** A new household starts with Income (Paycheck, Interest, Dividends, Other Income) and about 30 spending categories, each already in Needs, Wants or Savings. A bucket fi-fore picked for you shows "Assumed" until you click Confirm. The import summary and Budget Rules › Category Mappings also have Confirm all, and Month Mix says how much of each bucket rests on assumed categories.
+- **Transfers between your accounts.** On a transaction, choose Mark as transfer and pick the other account, or link two transactions that are the two sides of one transfer. Both sides stay in your balances and the transaction list, but leave spending, income, category totals and Needs Review. Marking or unmarking a transfer changes totals for past months too.
+
+### Changed
+
+- **First run leads with Connect your bank.** A new install opens on it: paste a SimpleFIN token, link your accounts, and your 50/30/20 split appears after the first sync. "No SimpleFIN? Import a CSV instead" is one link away, and Skip for now opens Days.
+- **A household with no accounts and no transactions now opens on first run instead of Days**, including one that upgrades from an earlier version. Households with data see no change.
+- **Setup's "Import & Connections" is now "Bank connections"** and only manages what is already synced: status, Sync now, Manage accounts, Disconnect and Unlink. Connecting a bank is on Import.
+- **"Always categorize" replaces "apply to all matching".** The bulk recategorize prompt is gone.
+- **Links to other websites open in your browser.** The app window no longer navigates away to them.
+- The Import page is shorter: its method tabs and the top of the work area fit on a laptop screen, and a CSV's column mapping scrolls into view after you upload it.
+
+### Fixed
+
+- Mark as transfer works when an account name has stray spaces from a CSV, and a transaction can't be linked into two transfers at once.
+- A category name, account name or bank message with quotes or markup in it shows as plain text instead of running as part of the page, in the category lists, Accounts, the Edit dialog and import messages.
+- These fixes were in the 0.8.3 download but not in its notes:
+  - Days: Cash Status shows each account type's own projection, so a credit-card forecast no longer moves the cash Projected EOM and a cash salary no longer moves the credit one.
+  - Days: a transaction dated on a statement day counts once, so stepping from a closed month to the next shows no jump.
+  - Days: the sub-menu jump links land in the right place, and the highlighted link follows the page order.
+  - The plan ratio on Mix counts delayed and cancelled forecasts the same way Charges does.
+  - Year shows its menu when you have no plan yet.
+
+### Known gaps
+
+- The cash-flow in and out totals still count both sides of a transfer.
+- Starter categories are for new households only; an existing household keeps the categories it has.
+
+## [0.8.3] - 2026-10-28
+
+### Security
+
+- **Signed releases.** Every download carries a SHA-256 checksum file (`SHA256SUMS`), a Sigstore signature bundle (`SHA256SUMS.sigstore.json`) and a server-image digest pin (`*-server-image.txt`). Use the checksum commands and cosign instructions in the release notes to verify your download.
+
+## [0.8.2] - 2026-10-24
+
+### New
+
+- **A new way around the app.** On a computer, a sidebar on the left holds Days, Month, Year, What-if and Setup, and folds down to icons. On a phone, a bar at the bottom holds Days, Month, Year and More. Scenarios is now called What-if.
+- **Setup replaces the Admin menu.** One page groups Accounts, Categories, Import & Connections and Bank Setup, your Budget Rules and Budget History, and Backup & Restore.
+- **The Month page has three views: Charges, Mix and Cash.** Step through months with the arrows beside them, and the page keeps your view and filters. Charges shows what you expected against what happened, above your plan. Mix shows the month's 50/30/20 split, actual against plan, with what's left to spend in each bucket. Cash shows your balance looking ahead, up to five years. Filters stay in the address, so Refresh and Back keep them, and Budget breakdown opens for any month.
+- **A check-in strip at the top of Days** says when you last reconciled and how many transactions are new, matched to your plan, or still need a look. "To look at" takes you straight to Needs Review, and Refresh data opens Import.
+- **A quicker start.** A new household starts by dropping in a bank CSV: confirm the columns and see your 50/30/20 split for the months in the file, then add next month's plan.
+- **Faster Needs Review.** Selected rows show an action bar that stays in view while you scroll. Each category has a select-all box, and Shift-click selects a range. Change a transaction's category right on its row. After an action the list stays where you were, and the reviewed list stays open.
+- **Moving a match.** Matching a transaction that already belongs to another forecast moves it there, says "Moved from …", and offers Undo. Create Forecast tells you which forecast lost the transaction.
+- **Find on page** in the desktop app: press Ctrl+F (Cmd+F on a Mac) or use Edit > Find.
+
+### Changed
+
+- **Category names ignore capitals and extra spaces.** "Groceries" and "groceries" are the same category, so you can't create both, and imported transactions spelled differently go into the category you already have. If you already have categories like that, the upgrade merges each set into one, keeping its transactions, forecasts, notes and sub-categories.
+- Month and Year are always open, with a short "get started" message until there's something to show. The guide no longer talks about unlocking: "Unlock everything" is now "Skip the guide", and the Investment account type is always offered.
+- Your plan lives in Month › Charges. The Forecast item is gone from the Days menu.
+- The Create Forecast dialog has a cleaner look and picks the transaction's month for you.
+- In the Import window, the links after an import open the page in the main window and close the Import window. Every import ends with clear next steps, including a folder import or a file with nothing new.
+- Each release on the download site now lists checksums and signatures, so you can check that an installer is genuine.
+
+### Fixed
+
+- Renaming a category moves its transactions, forecasts and notes along with it. If the new name already had notes for a month, they're kept together.
+- Cash Status on Days shows the balances for the month you're viewing, instead of $0 for any month but the current one. For a past month, Current Cash and Projected EOM are the balance at the end of that month, and Starting Cash is the end of the month before.
+- Category notes show your text as soon as you save.
+- After an action in the Categories section, Needs Review, the summary and cash position update to match.
+- A transaction is never left matched to two forecasts at once, or to none, when two actions overlap.
+- The match dialog ranks candidates against the transaction's real amount, a missed forecast shows "Missed" once, and double-clicking Mark reviewed reviews the item only once.
+
+## [0.8.1] - 2026-10-19
+
+### Fixed
+
+- **The header and navigation keep their look** when you move between pages. After clicking Months or Days, the page width, header border and nav buttons no longer fall back to unstyled.
+- **In-app updates download.** The update banner's Download button now fetches the installer instead of failing with "status 404".
+
+## [0.8.0] - 2026-10-18
+
+### New
+
+- **One Categories section** on the Days and Reconciliation pages replaces the Category Breakdown and Category Reconciliation. Each category shows what you spent, the plan, how far over or under you are, how many charges, and how many items still need you. Expand a category for its sub-categories and items (open, matched, in budget, reviewed) with Match, Review and Create Forecast on each. On a phone, each category fits on two lines.
+- **Create Forecast on any transaction**, including ones that are suggested or already matched to the wrong forecast. If the match can't be made, nothing is left half-done.
+- **Undo a mistaken review** in Needs Review. Reviewed items leave Needs Review and match suggestions.
+- **A shorter first import.** Create an account right on the Import page, and a single account is preselected. Column mapping collapses to one line when the columns are recognized, including named Debit and Credit columns. The preview says what will change ("812 new transactions across 5 accounts, 36 new categories, 1 duplicate skipped"), and a file with nothing new says so.
+- **Transactions stored without an account** are assigned to the file's account when you re-import the same period, instead of being added twice. "Import all as new instead" keeps the old behavior.
+
+### Changed
+
+- Live Connections no longer mentions Teller or shows the administrator notice, and the empty state offers Import CSV. The Sync now button is gone until live bank sync returns in a later release.
+- Category names are now unique across the whole category list. If you have two categories with the same name, the upgrade renames the later one.
+- Month Summary totals and Cash Status skip forecasts you delayed or cancelled, and a delayed forecast counts in the month it moved to.
+- Projected account balances count each scenario forecast once, on its own account type.
+
+### Fixed
+
+- **Import no longer drops real transactions.** The same charge on two accounts imports on both. Two identical charges on one day aren't merged into one when one is already stored. Renaming an account, or a case or spacing difference in its name, no longer causes duplicates.
+- A failed import keeps your file so Retry works, and it no longer changes the account's last imported date or balance.
+- The desktop app opens its own window even when another program is using port 3000.
+- Deleting a forecast or a transaction also removes its matches, delays and cancellations, so a new forecast no longer inherits an old match.
+- A delayed forecast keeps its account type, and you can't delay one from a month where it doesn't occur.
+- Marking items reviewed reports the real count, reconciliation actions show readable messages when something fails, pages show the right title, and the Undo notice only appears after its reload succeeds.
+- Reconciliation pages reject an invalid month in the address instead of showing it.
+
+## [0.7.6] - 2026-10-15
+
+### New
+
+- **Import a multi-account bank export.** When a CSV has an Account column, each row goes to its own fi-fore account. The preview asks you to match each account name it doesn't recognize to an existing account or a new one, then shows how many rows go to each account. Your matches are saved, so the next export from the same bank imports without asking. Descriptions no longer include the account name.
+- **A clear summary after importing a CSV.** Instead of the preview, you see how many transactions were added, how many were already imported and how many rows couldn't be read, with Import another file, Reconcile in weekly check-in and See all transactions. If an import fails, Start over takes you back to the beginning.
+- **Place new categories in Needs, Wants or Savings** from the import summary. Each new expense category shows its bucket (or Unassigned) with a picker that saves in place.
+- **Update download progress.** While an update downloads, the banner shows how far along it is. A failed or stalled download says what went wrong and offers Retry.
+
+### Fixed
+
+- **Mark as Reviewed** in Needs Review works again, and a problem shows as a readable message under the section instead of a code error.
+- The Days page and the CSV mapping screen now show the same "last imported" age.
+
+## [0.7.5] - 2026-10-13
+
+### Fixed
+
+- **Bank browser downloads work again.** Exporting a CSV or OFX from your bank shows the file name and continues to account selection and import. A cancelled or interrupted download shows an error naming the file, and downloads you don't import are cleaned up.
+- **Import freshness** reads "0d ago" right after an import instead of "Unknown".
+- **Dates show the right local day and month.** "Last imported" and "last synced" use your local day ("last synced" no longer shows "Invalid Date"). October no longer appears as September in Monthly Detail, the Credit view and the Scenarios item list. Month drill-downs on the dashboard and category statistics cover the month you clicked. "Today / N days ago" stays correct across daylight saving changes.
+- **Imported categories count toward 50/30/20.** Categories created by an import are placed in Needs, Wants or Savings when fi-fore recognizes the name (Groceries in Needs, Restaurants in Wants, Retirement Contributions in Savings). Names it doesn't recognize stay unassigned.
+- **Import page:** reloading the page no longer breaks Detect Columns. The intro only mentions what your version offers (the bank browser is desktop-only). The Transactions / Import / Forecast bar no longer floats over cards while you scroll. Text columns are left-aligned and amounts right-aligned in the mapping and preview tables, and a column's alignment follows its role.
+- **Reloading any page** now gives a working page, not a bare fragment.
+- The Days page loads without errors.
+
+## [0.7.4] - 2026-10-12
+
+### ⚠️ Breaking: new database format
+
+fi-fore now stores your data in SQLite instead of DuckDB. **Data from 0.6.x is not carried over:** after upgrading, fi-fore starts with an empty database, and backups made by 0.6.x (`.duckdb` files) can't be restored. Re-import your bank statements after upgrading.
+
+### New
+
+- **Self-hosted server.** Run fi-fore on your own server for several households, each with its own separate data. Includes sign-in, a first-run setup page that creates the first household, and a Docker image for amd64 and arm64.
+- **Home Assistant add-on** that runs the same server.
+- **Backup and restore on the server.** A restore takes effect right away, with no restart. Automatic backups are kept separately for each household.
+- **Live Connections page** shows each linked bank's sync status and lets you disconnect it.
+
+### Changed
+
+- The database is now SQLite: faster, and installs cleanly on more machines.
+- The importer is built into the app instead of shipped as a separate package.
+
+### Fixed
+
+- A fresh install no longer fails on leftover files from the old database format.
+
+## [0.6.4] - 2026-05-23
+
+### New
+
+- **Import a whole folder** of bank CSV files at once.
+- Bank CSVs that begin with extra header text are cleaned up automatically before import.
+- Each account's import status shows how fresh its data is, including an "Unknown" state when fi-fore can't tell.
+
+### Changed
+
+- The desktop window runs in a tighter security sandbox.
+
+### Fixed
+
+- Fixed an import error when marking a file as imported.
+
+## [0.6.2] - 2026-04-28
+
+- Maintenance release. No app changes.
+
+## [0.6.1] - 2026-04-27
+
+- Clearer feedback while an update installs, and a retry if the install fails.
+
+## [0.6.0] - 2026-04-26
+
+### New
+
+- **Bank integration.** Browse your bank inside fi-fore, map its CSV columns once, and import statements with their balances.
+- **Guided mode.** A getting-started flow that opens up each page as you finish setting up the one before it.
+- **Cash status on the Days page.** Shows money in, money out and how long your cash lasts, plus how up to date each account is.
+- **Change a category everywhere at once.** Recategorize every transaction with the same description in one step.
+- Reconciliation can match transactions automatically and lets you create a category without leaving the page.
+- **Database recovery** if your data file is damaged, and a safer automatic backup when fi-fore closes.
+
+### Changed
+
+- Income and Expense categories always exist, so new transactions always have somewhere to go.
+
+### Fixed
+
+- The main window refreshes after you close the import window.
+
+## [0.5.4] - 2026-02-24
+
+- Release pipeline improvements. No app changes.
+
+## [0.5.3] - 2026-02-24
+
+### New
+
+- **Installers** for Windows, macOS and Linux.
+- **Automatic updates.** fi-fore tells you when a new version is ready and installs it for you.
+- **Backup and restore** your data from the Admin menu.
+- Sub-page navigation to move between related pages.

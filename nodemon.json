@@ -1,0 +1,19 @@
+{
+  "watch": ["src"],
+  "ext": "ts",
+  "ignore": [
+    "src/**/*.test.ts",
+    "node_modules/*",
+    ".git/*",
+    "data/*",
+    "test/*",
+    "dist/*"
+  ],
+  "delay": "3000ms",
+  "exec": "npm run build && electron .",
+  "signal": "SIGINT",
+  "verbose": false,
+  "events": {
+    "restart": "echo Restarting Electron..."
+  }
+}

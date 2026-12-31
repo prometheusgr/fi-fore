@@ -1,0 +1,52 @@
+node_modules/
+dist/
+out/
+.DS_Store
+.env
+data/
+# Sourced benchmark datasets under src/ are checked in, not runtime state
+!src/data/
+backups/
+*.sqlite
+*.sqlite.wal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.log.env
+data/test_transactions.sqlite
+test-results.json
+nul
+test-results-new.json
+# Scratch test output redirected to files
+test_*.txt
+# Git Bash crash dumps on Windows
+*.stackdump
+
+# Playwright test results and reports
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Electron build outputs
+release/
+build/icons/
+build/README.txt
+build/release-notes.md
+
+# Claude Code local settings (personal, not for version control)
+.claude/settings.local.json
+.importer-source-state.json
+
+# DuckDB-era test databases (#223)
+*.duckdb
+*.duckdb.wal
+
+# Agent worktrees created by Claude Code tooling (#329)
+.claude/worktrees/
+
+# Copied from node_modules/chart.js by npm run build (#1707)
+public/chart.js
+marketing-screenshots/
+
+# Real bank exports never go in the repo (#2204)
+transaction_file/

@@ -1,0 +1,8 @@
+abi <abi/4.0>,
+include <tunables/global>
+
+profile fi-fore /**/fi-fore-*.AppImage flags=(unconfined) {
+  userns,
+
+  include if exists <local/fi-fore>
+}

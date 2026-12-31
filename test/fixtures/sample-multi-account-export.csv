@@ -1,0 +1,159 @@
+Date,Account,Description,Category,Tags,Amount
+2025-10-14,"Dining Rewards Card - Ending in 3333","Pizza Corner","Restaurants",,-20.13
+2025-10-14,"Cashback Card - Ending in 4444","Valley Foods","Groceries",,-42.88
+2025-10-14,"Cashback Card - Ending in 4444","Fuel Stop","Gasoline/Fuel",,-55.66
+2025-10-13,"Dining Rewards Card - Ending in 3333","Blue Door Cafe","Restaurants",,-41.68
+2025-10-12,"Everyday Checking - Ending in 1111","Payment To Dining Rewards Card Xxxx3333","Credit Card Payments",,-420
+2025-10-12,"Dining Rewards Card - Ending in 3333","Payment Received Thank You","Credit Card Payments",,420
+2025-10-12,"Everyday Checking - Ending in 1111","Payment To Cashback Card Xxxx4444","Credit Card Payments",,-610
+2025-10-12,"Cashback Card - Ending in 4444","Payment Received Thank You","Credit Card Payments",,610
+2025-10-12,"Dining Rewards Card - Ending in 3333","Noodle House","Restaurants",,-30.27
+2025-10-12,"Cashback Card - Ending in 4444","Corner Market","Groceries",,-31.82
+2025-10-11,"Dining Rewards Card - Ending in 3333","Taco Stand","Restaurants",,-16.37
+2025-10-11,"Cashback Card - Ending in 4444","Valley Foods","Groceries",,-82.64
+2025-10-11,"Cashback Card - Ending in 4444","Book Nook","General Merchandise",,-10.4
+2025-10-10,"Everyday Checking - Ending in 1111","Withdrawal To High Yield Savings Xxxx2222","Transfers",,-300
+2025-10-10,"High Yield Savings - Ending in 2222","Deposit From Everyday Checking Xxxx1111","Transfers",,300
+2025-10-10,"Everyday Checking - Ending in 1111","City Power And Water","Utilities",,-120.42
+2025-10-10,"Dining Rewards Card - Ending in 3333","Blue Door Cafe","Restaurants",,-30.15
+2025-10-10,"Cashback Card - Ending in 4444","Book Nook","General Merchandise",,-59.05
+2025-10-09,"Dining Rewards Card - Ending in 3333","Blue Door Cafe","Restaurants",,-20.94
+2025-10-08,"Cashback Card - Ending in 4444","Green Basket Grocery","Groceries",,-70.39
+2025-10-07,"Dining Rewards Card - Ending in 3333","Blue Door Cafe","Restaurants",,-44.77
+2025-10-07,"Cashback Card - Ending in 4444","Valley Foods","Groceries",,-84.55
+2025-10-06,"Dining Rewards Card - Ending in 3333","Pizza Corner","Restaurants",,-39.6
+2025-10-06,"Cashback Card - Ending in 4444","Online Store","General Merchandise",,-41.08
+2025-10-05,"Cashback Card - Ending in 4444","Fuel Stop","Gasoline/Fuel",,-49.56
+2025-10-04,"Cashback Card - Ending in 4444","Valley Foods","Groceries",,-81.05
+2025-10-01,"Everyday Checking - Ending in 1111","Monthly Rent","Mortgages",,-1450
+2025-10-01,"Dining Rewards Card - Ending in 3333","Blue Door Cafe","Restaurants",,-36.87
+2025-10-01,"Cashback Card - Ending in 4444","Valley Foods","Groceries",,-90.52
+2025-09-30,"Everyday Checking - Ending in 1111","Acme Widgets Payroll","Paychecks/Salary",,2400
+2025-09-30,"Workplace 401(k) - Ending in 5555","Employee Contribution","Retirement Contributions",,180
+2025-09-28,"Dining Rewards Card - Ending in 3333","Blue Door Cafe","Restaurants",,-22.46
+2025-09-27,"Dining Rewards Card - Ending in 3333","Blue Door Cafe","Restaurants",,-23.64
+2025-09-26,"Dining Rewards Card - Ending in 3333","Noodle House","Restaurants",,-30.97
+2025-09-26,"Cashback Card - Ending in 4444","Home Goods Outlet","General Merchandise",,-82.21
+2025-09-24,"Dining Rewards Card - Ending in 3333","Taco Stand","Restaurants",,-29.2
+2025-09-24,"Cashback Card - Ending in 4444","Fuel Stop","Gasoline/Fuel",,-55.02
+2025-09-21,"Cashback Card - Ending in 4444","Fuel Stop","Gasoline/Fuel",,-44.73
+2025-09-20,"Everyday Checking - Ending in 1111","Mobile Phone Co","Telephone",,-65
+2025-09-20,"Household Savings","Interest Paid","Interest",,3.12
+2025-09-20,"High Yield Savings - Ending in 2222","Interest Paid","Interest",,8.4
+2025-09-19,"Dining Rewards Card - Ending in 3333","Pizza Corner","Restaurants",,-13.17
+2025-09-19,"Cashback Card - Ending in 4444","Corner Market","Groceries",,-116.18
+2025-09-18,"Dining Rewards Card - Ending in 3333","Pizza Corner","Restaurants",,-41.86
+2025-09-18,"Cashback Card - Ending in 4444","Home Goods Outlet","General Merchandise",,-66.95
+2025-09-17,"Cashback Card - Ending in 4444","Valley Foods","Groceries",,-62.92
+2025-09-15,"Everyday Checking - Ending in 1111","Acme Widgets Payroll","Paychecks/Salary",,2400
+2025-09-15,"Workplace 401(k) - Ending in 5555","Employee Contribution","Retirement Contributions",,180
+2025-09-14,"Cashback Card - Ending in 4444","Book Nook","General Merchandise",,-46.86
+2025-09-12,"Everyday Checking - Ending in 1111","Payment To Dining Rewards Card Xxxx3333","Credit Card Payments",,-420
+2025-09-12,"Dining Rewards Card - Ending in 3333","Payment Received Thank You","Credit Card Payments",,420
+2025-09-12,"Everyday Checking - Ending in 1111","Payment To Cashback Card Xxxx4444","Credit Card Payments",,-610
+2025-09-12,"Cashback Card - Ending in 4444","Payment Received Thank You","Credit Card Payments",,610
+2025-09-12,"Dining Rewards Card - Ending in 3333","Taco Stand","Restaurants",,-39.9
+2025-09-12,"Cashback Card - Ending in 4444","Home Goods Outlet","General Merchandise",,-58.13
+2025-09-10,"Everyday Checking - Ending in 1111","Withdrawal To High Yield Savings Xxxx2222","Transfers",,-300
+2025-09-10,"High Yield Savings - Ending in 2222","Deposit From Everyday Checking Xxxx1111","Transfers",,300
+2025-09-10,"Everyday Checking - Ending in 1111","City Power And Water","Utilities",,-112.72
+2025-09-10,"Cashback Card - Ending in 4444","Fuel Stop","Gasoline/Fuel",,-34.77
+2025-09-09,"Dining Rewards Card - Ending in 3333","Noodle House","Restaurants",,-44.27
+2025-09-09,"Cashback Card - Ending in 4444","Green Basket Grocery","Groceries",,-115.38
+2025-09-09,"Cashback Card - Ending in 4444","Home Goods Outlet","General Merchandise",,-22.01
+2025-09-08,"Dining Rewards Card - Ending in 3333","Pizza Corner","Restaurants",,-12.36
+2025-09-08,"Cashback Card - Ending in 4444","Hardware Depot","General Merchandise",,-35
+2025-09-07,"Dining Rewards Card - Ending in 3333","Taco Stand","Restaurants",,-17.17
+2025-09-07,"Cashback Card - Ending in 4444","Hardware Depot","General Merchandise",home,-23.53
+2025-09-06,"Dining Rewards Card - Ending in 3333","Pizza Corner","Restaurants",,-17.16
+2025-09-05,"Cashback Card - Ending in 4444","Online Store","General Merchandise",,-51.46
+2025-09-05,"Cashback Card - Ending in 4444","Green Basket Grocery","Groceries",,-54.21
+2025-09-05,"Cashback Card - Ending in 4444","Green Basket Grocery","Groceries",,-54.21
+2025-09-04,"Dining Rewards Card - Ending in 3333","Noodle House","Restaurants",,-40.16
+2025-09-04,"Cashback Card - Ending in 4444","Valley Foods","Groceries",,-44.49
+2025-09-03,"Dining Rewards Card - Ending in 3333","Noodle House","Restaurants",,-33.32
+2025-09-03,"Cashback Card - Ending in 4444","Home Goods Outlet","General Merchandise",home,-63.85
+2025-09-01,"Everyday Checking - Ending in 1111","Monthly Rent","Mortgages",,-1450
+2025-09-01,"Dining Rewards Card - Ending in 3333","Blue Door Cafe","Restaurants",,-28.61
+2025-09-01,"Cashback Card - Ending in 4444","Corner Market","Groceries",,-52.7
+2025-08-30,"Everyday Checking - Ending in 1111","Acme Widgets Payroll","Paychecks/Salary",,2400
+2025-08-30,"Workplace 401(k) - Ending in 5555","Employee Contribution","Retirement Contributions",,180
+2025-08-30,"Cashback Card - Ending in 4444","Corner Market","Groceries",,-109.05
+2025-08-29,"Cashback Card - Ending in 4444","Fuel Stop","Gasoline/Fuel",,-50.05
+2025-08-28,"Cashback Card - Ending in 4444","Corner Market","Groceries",,-98.65
+2025-08-27,"Dining Rewards Card - Ending in 3333","Taco Stand","Restaurants",,-15.32
+2025-08-27,"Cashback Card - Ending in 4444","Hardware Depot","General Merchandise",home,-38.12
+2025-08-26,"Cashback Card - Ending in 4444","Corner Market","Groceries",,-88.02
+2025-08-26,"Cashback Card - Ending in 4444","Book Nook","General Merchandise",,-16.78
+2025-08-26,"Cashback Card - Ending in 4444","Fuel Stop","Gasoline/Fuel",,-30.6
+2025-08-25,"Cashback Card - Ending in 4444","Book Nook","General Merchandise",,-16.65
+2025-08-24,"Dining Rewards Card - Ending in 3333","Taco Stand","Restaurants",,-29.7
+2025-08-24,"Cashback Card - Ending in 4444","Corner Market","Groceries",,-101.49
+2025-08-24,"Cashback Card - Ending in 4444","Fuel Stop","Gasoline/Fuel",,-53.05
+2025-08-22,"Dining Rewards Card - Ending in 3333","Blue Door Cafe","Restaurants",,-27.96
+2025-08-22,"Cashback Card - Ending in 4444","Green Basket Grocery","Groceries",,-27.59
+2025-08-21,"Cashback Card - Ending in 4444","Valley Foods","Groceries",,-62.22
+2025-08-20,"Everyday Checking - Ending in 1111","Mobile Phone Co","Telephone",,-65
+2025-08-20,"Household Savings","Interest Paid","Interest",,3.12
+2025-08-20,"High Yield Savings - Ending in 2222","Interest Paid","Interest",,8.4
+2025-08-20,"Dining Rewards Card - Ending in 3333","Pizza Corner","Restaurants",,-12.3
+2025-08-20,"Cashback Card - Ending in 4444","Hardware Depot","General Merchandise",home,-32.2
+2025-08-18,"Dining Rewards Card - Ending in 3333","Noodle House","Restaurants",,-22.51
+2025-08-18,"Cashback Card - Ending in 4444","Valley Foods","Groceries",,-34.27
+2025-08-17,"Dining Rewards Card - Ending in 3333","Pizza Corner","Restaurants",,-13.71
+2025-08-17,"Cashback Card - Ending in 4444","Hardware Depot","General Merchandise",,-24.06
+2025-08-16,"Cashback Card - Ending in 4444","Corner Market","Groceries",,-75.42
+2025-08-15,"Everyday Checking - Ending in 1111","Acme Widgets Payroll","Paychecks/Salary",,2400
+2025-08-15,"Workplace 401(k) - Ending in 5555","Employee Contribution","Retirement Contributions",,180
+2025-08-14,"Dining Rewards Card - Ending in 3333","Taco Stand","Restaurants",,-42.81
+2025-08-14,"Cashback Card - Ending in 4444","Green Basket Grocery","Groceries",,-40.68
+2025-08-14,"Cashback Card - Ending in 4444","Hardware Depot","General Merchandise",,-42.58
+2025-08-13,"Dining Rewards Card - Ending in 3333","Blue Door Cafe","Restaurants",,-13.58
+2025-08-13,"Cashback Card - Ending in 4444","Green Basket Grocery","Groceries",,-92.55
+2025-08-12,"Everyday Checking - Ending in 1111","Payment To Dining Rewards Card Xxxx3333","Credit Card Payments",,-420
+2025-08-12,"Dining Rewards Card - Ending in 3333","Payment Received Thank You","Credit Card Payments",,420
+2025-08-12,"Everyday Checking - Ending in 1111","Payment To Cashback Card Xxxx4444","Credit Card Payments",,-610
+2025-08-12,"Cashback Card - Ending in 4444","Payment Received Thank You","Credit Card Payments",,610
+2025-08-12,"Dining Rewards Card - Ending in 3333","Noodle House","Restaurants",,-12.84
+2025-08-12,"Cashback Card - Ending in 4444","Home Goods Outlet","General Merchandise",,-23.3
+2025-08-11,"Dining Rewards Card - Ending in 3333","Noodle House","Restaurants",,-17.77
+2025-08-10,"Everyday Checking - Ending in 1111","Withdrawal To High Yield Savings Xxxx2222","Transfers",,-300
+2025-08-10,"High Yield Savings - Ending in 2222","Deposit From Everyday Checking Xxxx1111","Transfers",,300
+2025-08-10,"Everyday Checking - Ending in 1111","City Power And Water","Utilities",,-113.74
+2025-08-10,"Cashback Card - Ending in 4444","Book Nook","General Merchandise",,-52.91
+2025-08-09,"Cashback Card - Ending in 4444","Corner Market","Groceries",,-46.49
+2025-08-07,"Dining Rewards Card - Ending in 3333","Noodle House","Restaurants",,-43.42
+2025-08-07,"Cashback Card - Ending in 4444","Green Basket Grocery","Groceries",,-60.68
+2025-08-07,"Cashback Card - Ending in 4444","Home Goods Outlet","General Merchandise",home,-26.81
+2025-08-06,"Dining Rewards Card - Ending in 3333","Taco Stand","Restaurants",,-10.32
+2025-08-06,"Cashback Card - Ending in 4444","Online Store","General Merchandise",,-18.66
+2025-08-05,"Dining Rewards Card - Ending in 3333","Noodle House","Restaurants",,-10.79
+2025-08-05,"Cashback Card - Ending in 4444","Corner Market","Groceries",,-72.12
+2025-08-05,"Cashback Card - Ending in 4444","Book Nook","General Merchandise",,-65.6
+2025-08-05,"Cashback Card - Ending in 4444","Fuel Stop","Gasoline/Fuel",,-40.97
+2025-08-03,"Dining Rewards Card - Ending in 3333","Blue Door Cafe","Restaurants",,-12.34
+2025-08-03,"Cashback Card - Ending in 4444","Fuel Stop","Gasoline/Fuel",,-52.57
+2025-08-02,"Dining Rewards Card - Ending in 3333","Blue Door Cafe","Restaurants",,-31.73
+2025-08-02,"Cashback Card - Ending in 4444","Corner Market","Groceries",,-65.93
+2025-08-01,"Everyday Checking - Ending in 1111","Monthly Rent","Mortgages",,-1450
+2025-08-01,"Dining Rewards Card - Ending in 3333","Noodle House","Restaurants",,-32.13
+2025-07-31,"Dining Rewards Card - Ending in 3333","Blue Door Cafe","Restaurants",,-43.27
+2025-07-31,"Cashback Card - Ending in 4444","Valley Foods","Groceries",,-49.26
+2025-07-30,"Everyday Checking - Ending in 1111","Acme Widgets Payroll","Paychecks/Salary",,2400
+2025-07-30,"Workplace 401(k) - Ending in 5555","Employee Contribution","Retirement Contributions",,180
+2025-07-29,"Dining Rewards Card - Ending in 3333","Blue Door Cafe","Restaurants",,-39.16
+2025-07-28,"Cashback Card - Ending in 4444","Book Nook","General Merchandise",,-80.48
+2025-07-27,"Dining Rewards Card - Ending in 3333","Taco Stand","Restaurants",,-43.16
+2025-07-26,"Cashback Card - Ending in 4444","Valley Foods","Groceries",,-100.6
+2025-07-25,"Dining Rewards Card - Ending in 3333","Noodle House","Restaurants",,-21.53
+2025-07-24,"Cashback Card - Ending in 4444","Green Basket Grocery","Groceries",,-47.48
+2025-07-20,"Everyday Checking - Ending in 1111","Mobile Phone Co","Telephone",,-65
+2025-07-20,"Household Savings","Interest Paid","Interest",,3.12
+2025-07-20,"High Yield Savings - Ending in 2222","Interest Paid","Interest",,8.4
+2025-07-20,"Dining Rewards Card - Ending in 3333","Taco Stand","Restaurants",,-44
+2025-07-20,"Cashback Card - Ending in 4444","Corner Market","Groceries",,-73.4
+2025-07-19,"Dining Rewards Card - Ending in 3333","Pizza Corner","Restaurants",,-16.6
+2025-07-18,"Cashback Card - Ending in 4444","Corner Market","Groceries",,-78.4
+2025-07-18,"Cashback Card - Ending in 4444","Hardware Depot","General Merchandise",,-77.54
+2025-07-17,"Cashback Card - Ending in 4444","Corner Market","Groceries",,-34.89
+2025-07-17,"Cashback Card - Ending in 4444","Book Nook","General Merchandise",home,-22.6

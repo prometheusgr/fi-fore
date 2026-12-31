@@ -1,0 +1,25 @@
+{
+  "name": "fi-fore",
+  "version": "0.17.0",
+  "slug": "fi_fore",
+  "description": "Your money plan for tomorrow, checked against today.",
+  "url": "https://github.com/prometheusgr/fi-fore",
+  "arch": ["amd64", "aarch64"],
+  "startup": "application",
+  "boot": "auto",
+  "init": false,
+  "backup": "cold",
+  "ports": {
+    "3000/tcp": 3000
+  },
+  "ports_description": {
+    "3000/tcp": "fi-fore web interface"
+  },
+  "webui": "http://[HOST]:[PORT:3000]/",
+  "options": {
+    "session_secret": ""
+  },
+  "schema": {
+    "session_secret": "password?"
+  }
+}

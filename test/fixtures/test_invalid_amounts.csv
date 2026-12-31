@@ -1,0 +1,6 @@
+Date,Description,Amount,Account
+2024-10-27,Text amount,not-a-number,Checking
+2024-10-26,Multiple decimals,100.50.25,Savings
+2024-10-25,Currency symbol,$50.00,Credit Card
+2024-10-24,Empty amount,,Checking
+2024-10-23,Special characters,100@#$,Savings
